@@ -24,7 +24,9 @@
         The XML citation points at the Fifth Edition ontology because
         appendix D aligns the grammar with that edition. The recommendation
         itself cites XML 1.0 without naming an edition.
-        Reference choices are the ones stated in foundational.ttl.
+        A namespace-well-formed entity specializes xml1:Entity, whose
+        particular is an object. Reference choices are the ones stated
+        in foundational.ttl.
     """@en .
 
 xmlns:NamespaceWellFormedDocument a owl:Class , gufo:SubKind ;
@@ -41,7 +43,7 @@ xmlns:NamespaceValidDocument a owl:Class , gufo:SubKind ;
     cov:clauseNumber "7" .
 
 xmlns:NamespaceWellFormedEntity a owl:Class , gufo:SubKind ;
-    rdfs:subClassOf xml1:GeneralEntity ;
+    rdfs:subClassOf xml1:GeneralEntity , xml1:Entity ;
     rdfs:label "Namespace-well-formed entity"@en ;
     skos:definition "A general entity of a namespace-well-formed document. Its name is an NCName, so the name contains no colon."@en ;
     cov:clauseNumber "7" ;
@@ -59,7 +61,7 @@ xmlns:NamespaceNotation a owl:Class , gufo:AbstractIndividualType ;
     skos:definition "A notation whose name, in a namespace-well-formed document, is an NCName."@en ;
     cov:clauseNumber "7" .
 
-xmlns:NameBasedAttributeKind a owl:Class ;
+xmlns:NameBasedAttributeKind a owl:Class , gufo:AbstractIndividualType ;
     owl:equivalentClass [
         a owl:Class ;
         owl:oneOf (

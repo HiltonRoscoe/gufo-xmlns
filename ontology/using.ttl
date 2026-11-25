@@ -22,7 +22,10 @@
         still has exactly one XML element type. The expanded name is a second
         object. DTD validation reads the uninterpreted name. Content particles
         and mixed content are not Kinds, so their narrowings are not SubKinds.
-        Reference choices are the ones stated in foundational.ttl.
+        A tag narrowing is a functional complex, the particular of markup.
+        A declaration narrowing specializes xml1:MarkupDeclaration, the kind
+        that carries that particular. Reference choices are the ones stated
+        in foundational.ttl.
     """@en .
 
 xmlns:hasQualifiedName a owl:ObjectProperty , owl:FunctionalProperty ;
@@ -123,31 +126,31 @@ xmlns:OrdinaryAttribute a owl:Class , gufo:SubKind ;
     rdfs:comment "Narrowing of xml1:Attribute, disjoint from the reserved declaration attributes."@en .
 
 xmlns:NamespaceStartTag a owl:Class , gufo:SubKind ;
-    rdfs:subClassOf xml1:StartTag ;
+    rdfs:subClassOf xml1:StartTag , gufo:FunctionalComplex ;
     rdfs:label "Namespace start-tag"@en ;
     skos:definition "A start-tag whose element name is a qualified name. The production matches a subset of the XML start-tag."@en ;
     cov:clauseNumber "NT-12" .
 
 xmlns:NamespaceEndTag a owl:Class , gufo:SubKind ;
-    rdfs:subClassOf xml1:EndTag ;
+    rdfs:subClassOf xml1:EndTag , gufo:FunctionalComplex ;
     rdfs:label "Namespace end-tag"@en ;
     skos:definition "An end-tag whose element name is a qualified name."@en ;
     cov:clauseNumber "NT-13" .
 
 xmlns:NamespaceEmptyElemTag a owl:Class , gufo:SubKind ;
-    rdfs:subClassOf xml1:EmptyElemTag ;
+    rdfs:subClassOf xml1:EmptyElemTag , gufo:FunctionalComplex ;
     rdfs:label "Namespace empty-element tag"@en ;
     skos:definition "An empty-element tag whose element name is a qualified name."@en ;
     cov:clauseNumber "NT-14" .
 
 xmlns:NamespaceDocumentTypeDeclaration a owl:Class , gufo:SubKind ;
-    rdfs:subClassOf xml1:DocumentTypeDeclaration ;
+    rdfs:subClassOf xml1:DocumentTypeDeclaration , xml1:MarkupDeclaration ;
     rdfs:label "Namespace document type declaration"@en ;
     skos:definition "A document type declaration whose root name is a qualified name. The name is not interpreted as an expanded name."@en ;
     cov:clauseNumber "NT-16" .
 
 xmlns:NamespaceElementDeclaration a owl:Class , gufo:SubKind ;
-    rdfs:subClassOf xml1:ElementDeclaration ;
+    rdfs:subClassOf xml1:ElementDeclaration , xml1:MarkupDeclaration ;
     rdfs:label "Namespace element declaration"@en ;
     skos:definition "An element declaration whose name is a qualified name. DTD validation matches that uninterpreted name."@en ;
     cov:clauseNumber "NT-17" .
@@ -165,13 +168,13 @@ xmlns:NamespaceMixedContent a owl:Class , gufo:AbstractIndividualType ;
     cov:clauseNumber "NT-19" .
 
 xmlns:NamespaceAttributeListDeclaration a owl:Class , gufo:SubKind ;
-    rdfs:subClassOf xml1:AttributeListDeclaration ;
+    rdfs:subClassOf xml1:AttributeListDeclaration , xml1:MarkupDeclaration ;
     rdfs:label "Namespace attribute-list declaration"@en ;
     skos:definition "An attribute-list declaration whose element-type name is a qualified name. The DTD does not expand it."@en ;
     cov:clauseNumber "NT-20" .
 
 xmlns:NamespaceAttributeDefinition a owl:Class , gufo:SubKind ;
-    rdfs:subClassOf xml1:AttributeDefinition ;
+    rdfs:subClassOf xml1:AttributeDefinition , xml1:MarkupDeclaration ;
     rdfs:label "Namespace attribute definition"@en ;
     skos:definition "An attribute definition whose attribute name is a qualified name. The DTD matches that spelling."@en ;
     cov:clauseNumber "NT-21" .
