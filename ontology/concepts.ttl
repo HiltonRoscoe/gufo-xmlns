@@ -70,7 +70,7 @@ xmlns:EmptyString a owl:Class , gufo:AbstractIndividualType ;
     cov:clauseNumber "2.2" ;
     cov:clauseNumber "6.2" .
 
-xmlns:ScopeNamespace a owl:Class ;
+xmlns:ScopeNamespace a owl:Class , gufo:AbstractIndividualType ;
     owl:equivalentClass [
         a owl:Class ;
         owl:unionOf ( xmlns:NamespaceName xmlns:AbsentNamespaceName )
@@ -79,14 +79,14 @@ xmlns:ScopeNamespace a owl:Class ;
     skos:definition "Either a namespace name or the explicit absence of one."@en ;
     cov:clauseNumber "2.1" .
 
-xmlns:RelativeNamespaceName a owl:Class ;
+xmlns:RelativeNamespaceName a owl:Class , gufo:AbstractIndividualType ;
     rdfs:subClassOf xmlns:NamespaceName ;
     rdfs:label "Relative namespace name"@en ;
     skos:definition "A namespace name that is a relative URI reference. The recommendation deprecates that use and does not forbid the string."@en ;
     cov:clauseNumber "2.2" ;
     rdfs:comment "Deprecation is not a prohibition. A relative name remains a namespace name."@en .
 
-xmlns:PercentEscapedNamespaceName a owl:Class ;
+xmlns:PercentEscapedNamespaceName a owl:Class , gufo:AbstractIndividualType ;
     rdfs:subClassOf xmlns:NamespaceName ;
     rdfs:label "Percent-escaped namespace name"@en ;
     skos:definition "A namespace name whose characters include a percent-escape. Such names are discouraged. Comparison does not decode the escape, so the escaped and unescaped spellings are different names."@en ;

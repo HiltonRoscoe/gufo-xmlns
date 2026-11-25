@@ -103,7 +103,7 @@ xmlns:DefaultNamespaceDeclaration a owl:Class , gufo:SubKind ;
     cov:clauseNumber "NT-3" ;
     xmlns:tokenName "DefaultAttName" .
 
-xmlns:DefaultBindingValue a owl:Class ;
+xmlns:DefaultBindingValue a owl:Class , gufo:AbstractIndividualType ;
     owl:equivalentClass [
         a owl:Class ;
         owl:unionOf ( xmlns:NamespaceName xmlns:EmptyString )
@@ -136,14 +136,14 @@ xmlns:PrefixBinding a owl:Class , gufo:AbstractIndividualType ;
     skos:definition "An association of one prefix with one namespace name that holds by definition, without a declaration attribute. A declaration attribute is an XML attribute that records a binding; it is not this abstract association."@en ;
     cov:clauseNumber "3" .
 
-xmlns:BuiltInPrefixBinding a owl:Class ;
+xmlns:BuiltInPrefixBinding a owl:Class , gufo:AbstractIndividualType ;
     rdfs:subClassOf xmlns:PrefixBinding ;
     owl:disjointWith xmlns:NamespaceDeclaration ;
     rdfs:label "Built-in prefix binding"@en ;
     skos:definition "A prefix binding that holds by definition and does not require a declaration attribute."@en ;
     cov:clauseNumber "xmlReserved" .
 
-xmlns:BuiltInXmlBinding a owl:Class ;
+xmlns:BuiltInXmlBinding a owl:Class , gufo:AbstractIndividualType ;
     rdfs:subClassOf xmlns:BuiltInPrefixBinding ;
     rdfs:subClassOf [
         a owl:Restriction ;
@@ -159,7 +159,7 @@ xmlns:BuiltInXmlBinding a owl:Class ;
     skos:definition "The binding of the prefix xml to the XML namespace name."@en ;
     cov:clauseNumber "xmlReserved" .
 
-xmlns:BuiltInXmlnsBinding a owl:Class ;
+xmlns:BuiltInXmlnsBinding a owl:Class , gufo:AbstractIndividualType ;
     rdfs:subClassOf xmlns:BuiltInPrefixBinding ;
     owl:disjointWith xmlns:BuiltInXmlBinding ;
     rdfs:subClassOf [

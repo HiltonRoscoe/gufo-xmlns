@@ -87,7 +87,7 @@ xmlns:NamespaceMechanism a owl:Class , gufo:Kind ;
     rdfs:label "Namespace mechanism"@en ;
     skos:definition "The method that assigns an expanded name to an element or attribute so that names drawn from different vocabularies do not clash."@en ;
     cov:clauseNumber "1.0" ;
-    rdfs:comment "Spec-specific. Not a subclass of an XML document, element, or name."@en .
+    rdfs:comment "Spec-specific. Not a subclass of an XML document, element, or name. It is not a functional complex, a collection, or a quantity, so no finer gUFO class applies."@en .
 
 xmlns:SpecificationDocument a owl:Class , gufo:SubKind ;
     rdfs:subClassOf markup:NormativePublication ;
@@ -173,13 +173,13 @@ xmlns:Production a owl:Class , gufo:AbstractIndividualType ;
     skos:definition "A grammar production of this recommendation. Where the nonterminal name matches an XML nonterminal, the language is a subset of the XML language."@en ;
     cov:clauseNumber "1.1" .
 
-xmlns:NormativeProduction a owl:Class ;
+xmlns:NormativeProduction a owl:Class , gufo:AbstractIndividualType ;
     rdfs:subClassOf xmlns:Production ;
     rdfs:label "Normative production"@en ;
     skos:definition "A production that conforming documents use."@en ;
     cov:clauseNumber "1.1" .
 
-xmlns:OrphanedProduction a owl:Class ;
+xmlns:OrphanedProduction a owl:Class , gufo:AbstractIndividualType ;
     rdfs:subClassOf xmlns:Production ;
     owl:disjointWith xmlns:NormativeProduction ;
     rdfs:label "Orphaned production"@en ;
