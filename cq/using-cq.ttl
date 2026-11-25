@@ -1,0 +1,54 @@
+@prefix xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix dc:   <http://purl.org/dc/elements/1.1/> .
+
+# Competency-question catalog for the using phase. The executable form is
+# the CqSpec list loaded from this file. The local name is the CqSpec id.
+# This file is not part of the reasoned OWL ontology.
+<https://hiltonroscoe.com/ns/gufo/xmlns#using-cq> a owl:Ontology ;
+    dc:title "gUFO-XMLNS using competency questions"@en ;
+    dct:created "2026-11-20"^^xsd:date .
+
+xmlns:CompetencyQuestion a owl:Class ;
+    rdfs:label "Competency Question"@en ;
+    rdfs:comment "A competency question for the ontology, with its SPARQL form and expected answer."@en .
+
+xmlns:sparqlQuery a owl:AnnotationProperty ;
+    rdfs:label "SPARQL query"@en ;
+    rdfs:comment "The executable SPARQL form of a competency question."@en .
+
+xmlns:expectedAnswer a owl:AnnotationProperty ;
+    rdfs:label "expected answer"@en ;
+    rdfs:comment "The expected answer to a competency question (a true/false statement for ASK, or an expected row count for SELECT)."@en .
+
+xmlns:element-narrows-xml-element a xmlns:CompetencyQuestion ;
+    rdfs:label "Is a namespace-well-formed element an XML element?"@en ;
+    xmlns:sparqlQuery """
+        PREFIX xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#>
+        PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
+        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+        ASK WHERE { xmlns:NamespaceWellFormedElement rdfs:subClassOf xml1:Element }
+    """ ;
+    xmlns:expectedAnswer "True: a namespace-well-formed element is an xml1:Element." .
+
+xmlns:start-tag-production-narrows a xmlns:CompetencyQuestion ;
+    rdfs:label "Does the start-tag production narrow the XML start-tag production?"@en ;
+    xmlns:sparqlQuery """
+        PREFIX xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#>
+        PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
+        ASK WHERE { xmlns:GS_STag xmlns:narrows xml1:GS_STag }
+    """ ;
+    xmlns:expectedAnswer "True: xmlns:GS_STag narrows xml1:GS_STag." .
+
+xmlns:ordinary-attribute-not-declaration a xmlns:CompetencyQuestion ;
+    rdfs:label "Is an ordinary attribute a namespace declaration?"@en ;
+    xmlns:sparqlQuery """
+        PREFIX xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#>
+        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+        ASK WHERE { xmlns:OrdinaryAttribute rdfs:subClassOf xmlns:NamespaceDeclaration }
+    """ ;
+    xmlns:expectedAnswer "False: an ordinary attribute is not a namespace declaration." .

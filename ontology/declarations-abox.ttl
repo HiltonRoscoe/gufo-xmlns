@@ -1,0 +1,46 @@
+@prefix xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#> .
+@prefix xml1:  <https://hiltonroscoe.com/ns/gufo/xml#> .
+@prefix gufo:  <http://purl.org/nemo/gufo#> .
+@prefix owl:   <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct:   <http://purl.org/dc/terms/> .
+@prefix dc:    <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xmlns#declarations-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xmlns#declarations> ;
+    dc:title "gUFO-XMLNS declarations example"@en ;
+    dct:created "2026-11-19"^^xsd:date ;
+    rdfs:comment """
+        One prefixed declaration on an element, and one ordinary XML attribute
+        that is not a namespace declaration. The ordinary attribute is the
+        negative probe.
+    """@en .
+
+xmlns:ediNs a xmlns:NamespaceName ;
+    xmlns:lexicalForm "http://example.test/edi" ;
+    rdfs:label "edi namespace name"@en .
+
+xmlns:prefixEdi a xmlns:Prefix , xmlns:NCName ;
+    xmlns:lexicalForm "edi" ;
+    owl:differentFrom xmlns:prefixXml , xmlns:prefixXmlns ;
+    rdfs:label "edi"@en .
+
+xmlns:declElType a owl:Class , xml1:ElementType , gufo:SubKind ;
+    rdfs:subClassOf xml1:Element ;
+    rdfs:label "declaration host element type"@en .
+
+xmlns:declEl a xmlns:declElType , xml1:Element ;
+    xml1:hasElementType xmlns:declElType ;
+    rdfs:label "element that carries a namespace declaration"@en .
+
+xmlns:ediDecl a xmlns:PrefixedNamespaceDeclaration ;
+    xmlns:declaredPrefix xmlns:prefixEdi ;
+    xmlns:boundNamespaceName xmlns:ediNs ;
+    xmlns:boundPrefix xmlns:prefixEdi ;
+    xml1:isAttributeOf xmlns:declEl ;
+    rdfs:label "declaration of prefix edi"@en .
+
+xmlns:plainAttr a xml1:Attribute ;
+    xml1:isAttributeOf xmlns:declEl ;
+    rdfs:label "ordinary XML attribute"@en .

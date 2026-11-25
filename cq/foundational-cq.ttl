@@ -1,0 +1,148 @@
+@prefix xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix dc:   <http://purl.org/dc/elements/1.1/> .
+
+# Competency-question catalog for the foundational phase. The executable form
+# is the CqSpec list loaded from this file. The local name is the CqSpec id.
+# This file is not part of the reasoned OWL ontology.
+<https://hiltonroscoe.com/ns/gufo/xmlns#foundational-cq> a owl:Ontology ;
+    dc:title "gUFO-XMLNS foundational competency questions"@en ;
+    dct:created "2026-11-20"^^xsd:date .
+
+xmlns:CompetencyQuestion a owl:Class ;
+    rdfs:label "Competency Question"@en ;
+    rdfs:comment "A competency question for the ontology, with its SPARQL form and expected answer."@en .
+
+xmlns:sparqlQuery a owl:AnnotationProperty ;
+    rdfs:label "SPARQL query"@en ;
+    rdfs:comment "The executable SPARQL form of a competency question."@en .
+
+xmlns:expectedAnswer a owl:AnnotationProperty ;
+    rdfs:label "expected answer"@en ;
+    rdfs:comment "The expected answer to a competency question (a true/false statement for ASK, or an expected row count for SELECT)."@en .
+
+xmlns:plain-document-is-xml a xmlns:CompetencyQuestion ;
+    rdfs:label "Is the plain document an XML document?"@en ;
+    xmlns:sparqlQuery """
+        PREFIX xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#>
+        PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
+        ASK WHERE { xmlns:plainDoc a xml1:Document }
+    """ ;
+    xmlns:expectedAnswer "True: xmlns:plainDoc is an xml1:Document." .
+
+xmlns:constraint-is-not-wfc a xmlns:CompetencyQuestion ;
+    rdfs:label "Is a namespace constraint an XML well-formedness constraint?"@en ;
+    xmlns:sparqlQuery """
+        PREFIX xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#>
+        PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
+        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+        ASK WHERE { xmlns:NamespaceConstraint rdfs:subClassOf xml1:WellFormednessConstraint }
+    """ ;
+    xmlns:expectedAnswer "False: a namespace constraint is not an XML well-formedness constraint." .
+
+xmlns:plain-document-is-not-namespace-well-formed a xmlns:CompetencyQuestion ;
+    rdfs:label "Is the plain document an XML document that is not namespace-well-formed?"@en ;
+    xmlns:sparqlQuery """
+        PREFIX xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#>
+        PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
+        ASK WHERE {
+            xmlns:plainDoc a xml1:Document .
+            FILTER NOT EXISTS { xmlns:plainDoc a xmlns:NamespaceWellFormedDocument }
+        }
+    """ ;
+    xmlns:expectedAnswer "True: xmlns:plainDoc is an xml1:Document and is not a namespace-well-formed document." .
+
+xmlns:specification-document-is-not-a-kind a xmlns:CompetencyQuestion ;
+    rdfs:label "Is the specification document its own kind?"@en ;
+    xmlns:sparqlQuery """
+        PREFIX xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        ASK WHERE { xmlns:SpecificationDocument a gufo:Kind }
+    """ ;
+    xmlns:expectedAnswer "False: a specification document is not its own kind." .
+
+xmlns:recommendation-specializes-markup a xmlns:CompetencyQuestion ;
+    rdfs:label "Is the recommendation a markup recommendation?"@en ;
+    xmlns:sparqlQuery """
+        PREFIX xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+        ASK WHERE {
+            xmlns:SpecificationDocument a gufo:SubKind .
+            xmlns:SpecificationDocument rdfs:subClassOf markup:NormativePublication .
+            xmlns:Recommendation rdfs:subClassOf markup:Recommendation .
+            xmlns:Erratum rdfs:subClassOf markup:Erratum .
+        }
+    """ ;
+    xmlns:expectedAnswer "True: the recommendation and an erratum specialize the markup subkinds." .
+
+xmlns:errata-list-is-a-publication a xmlns:CompetencyQuestion ;
+    rdfs:label "Is an errata list a normative publication?"@en ;
+    xmlns:sparqlQuery """
+        PREFIX xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+        ASK WHERE {
+            xmlns:ErrataList a gufo:SubKind .
+            xmlns:ErrataList rdfs:subClassOf markup:NormativePublication .
+        }
+    """ ;
+    xmlns:expectedAnswer "True: an errata list is a subkind of the publication kind." .
+
+xmlns:errata-list-is-not-an-erratum a xmlns:CompetencyQuestion ;
+    rdfs:label "Is an errata list an erratum?"@en ;
+    xmlns:sparqlQuery """
+        PREFIX xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+        ASK WHERE { xmlns:ErrataList rdfs:subClassOf markup:Erratum }
+    """ ;
+    xmlns:expectedAnswer "False: an errata list is not an erratum." .
+
+xmlns:normative-reference-is-a-role a xmlns:CompetencyQuestion ;
+    rdfs:label "Is a normative reference a role of a publication?"@en ;
+    xmlns:sparqlQuery """
+        PREFIX xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+        ASK WHERE {
+            xmlns:NormativeReference a gufo:Role .
+            xmlns:NonNormativeReference a gufo:Role .
+            xmlns:ReferencedDocument a gufo:Role .
+            xmlns:NormativeReference rdfs:subClassOf markup:NormativePublication .
+            xmlns:NonNormativeReference rdfs:subClassOf markup:NormativePublication .
+            FILTER NOT EXISTS { xmlns:NormativeReference a gufo:Kind }
+            FILTER NOT EXISTS { xmlns:NormativeReference a gufo:SubKind }
+            FILTER NOT EXISTS { xmlns:NonNormativeReference rdfs:subClassOf xmlns:ReferencedDocument }
+        }
+    """ ;
+    xmlns:expectedAnswer "True: citation classes are roles of the publication kind, not kinds, and not subclasses of one another." .
+
+xmlns:constraint-specializes-markup a xmlns:CompetencyQuestion ;
+    rdfs:label "Is a namespace constraint a markup constraint?"@en ;
+    xmlns:sparqlQuery """
+        PREFIX xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+        ASK WHERE {
+            xmlns:NamespaceConstraint a gufo:AbstractIndividualType .
+            xmlns:NamespaceConstraint rdfs:subClassOf markup:Constraint .
+        }
+    """ ;
+    xmlns:expectedAnswer "True: a namespace constraint is a markup constraint." .
+
+xmlns:no-sgml-type a xmlns:CompetencyQuestion ;
+    rdfs:label "Does any individual have an SGML document type?"@en ;
+    xmlns:sparqlQuery """
+        PREFIX sgml: <https://hiltonroscoe.com/ns/gufo/sgml#>
+        ASK WHERE { ?x a sgml:SGMLDocument }
+    """ ;
+    xmlns:expectedAnswer "False: no individual is an sgml:SGMLDocument." .

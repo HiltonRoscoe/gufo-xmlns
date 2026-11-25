@@ -1,0 +1,213 @@
+@prefix xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix xml1:  <https://hiltonroscoe.com/ns/gufo/xml#> .
+@prefix gufo:  <http://purl.org/nemo/gufo#> .
+@prefix owl:   <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:  <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct:   <http://purl.org/dc/terms/> .
+@prefix dc:    <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xmlns#> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> , <https://hiltonroscoe.com/ns/gufo/xml#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO Namespaces in XML 1.0"@en ;
+    dct:created "2026-11-19"^^xsd:date ;
+    rdfs:comment """
+        Phase 1 spine for Namespaces in XML 1.0 (Third Edition, 8 December 2009).
+
+        REFERENCE DECISIONS, fixed before the axioms below.
+        See docs/clause-map.md. This module imports gUFO, the markup middle
+        ontology, and the XML spine. It does not import
+        https://hiltonroscoe.com/ns/gufo/sgml#.
+
+        Narrowing, same kind (subclass, and every parent axiom still holds):
+        a namespace-well-formed document, element, attribute, name, tag,
+        declaration production, PI target, entity name, notation name,
+        and processor. Those classes are gufo:SubKind or abstract subclasses
+        of the XML class, written in the later modules. A Kind cannot
+        specialize another Kind, so the narrowed classes are SubKinds.
+
+        Different identity:
+        NamespaceConstraint is disjoint with xml1:WellFormednessConstraint.
+        A namespace constraint does not apply to every XML-well-formed
+        document, so it is not a well-formedness constraint.
+        ExpandedName is not an element type. The element keeps
+        xml1:hasElementType. The expanded name is a second object.
+        A reserved prefix other than xml and xmlns is not an xml1:FatalError.
+
+        Citation: the XML recommendation and the RFCs are referenced
+        documents. Importing the XML ontology is the construct relation,
+        not a substitute for that citation.
+
+        gUFO 1.0.0 has no UFO-C categories. The recommendation is a
+        SubKind of markup:Recommendation. Being cited is a role of
+        markup:NormativePublication. An errata list is a publication
+        and is not itself an erratum.
+
+        Definitions are original wording. Clause numbers and token names
+        are factual references. No verbatim recommendation text.
+    """@en .
+
+cov:clauseNumber a owl:AnnotationProperty ;
+    rdfs:label "clause number"@en ;
+    rdfs:comment "Section, production, namespace-constraint, or errata id of Namespaces in XML 1.0 Third Edition."@en .
+
+xmlns:tokenName a owl:AnnotationProperty ;
+    rdfs:label "token name"@en ;
+    rdfs:comment "Grammar-symbol name, such as QName or NCName."@en .
+
+xmlns:specQuote a owl:AnnotationProperty ;
+    rdfs:label "specification quote"@en ;
+    rdfs:comment "Development-only quote slot. Never used in committed files."@en .
+
+skos:definition a owl:AnnotationProperty .
+
+xmlns:narrows a owl:ObjectProperty ;
+    rdfs:label "narrows"@en ;
+    skos:definition "Relates a production of this recommendation to the XML production whose language it subsets. The same nonterminal name matches a subset of the XML strings."@en ;
+    rdfs:domain xmlns:Production ;
+    rdfs:range xml1:GrammarSymbol ;
+    cov:clauseNumber "1.1" .
+
+xmlns:normative a owl:DatatypeProperty ;
+    rdfs:label "normative"@en ;
+    skos:definition "False for a production retained only so that old cross-references still resolve."@en ;
+    rdfs:domain xmlns:Production ;
+    rdfs:range xsd:boolean .
+
+# ---------------------------------------------------------------------------
+# Section 1 — the mechanism and the notation
+# ---------------------------------------------------------------------------
+
+xmlns:NamespaceMechanism a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:Object ;
+    rdfs:label "Namespace mechanism"@en ;
+    skos:definition "The method that assigns an expanded name to an element or attribute so that names drawn from different vocabularies do not clash."@en ;
+    cov:clauseNumber "1.0" ;
+    rdfs:comment "Spec-specific. Not a subclass of an XML document, element, or name."@en .
+
+xmlns:SpecificationDocument a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf markup:NormativePublication ;
+    rdfs:label "Specification document"@en ;
+    skos:definition "A document that states this recommendation, its errata list, or a document it cites. gUFO has no UFO-C social categories, so the class specializes gufo:Object."@en ;
+    cov:clauseNumber "1.0" ;
+    rdfs:comment "Not its own Kind, and not a subclass of xml1:SpecificationDocument. That class is the XML recommendation and its own errata."@en .
+
+xmlns:Recommendation a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xmlns:SpecificationDocument , markup:Recommendation ;
+    rdfs:label "Recommendation"@en ;
+    skos:definition "The in-force W3C Recommendation that this ontology models."@en ;
+    cov:clauseNumber "1.0" .
+
+xmlns:Erratum a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xmlns:SpecificationDocument , markup:Erratum ;
+    owl:disjointWith xmlns:Recommendation ;
+    rdfs:label "Erratum"@en ;
+    skos:definition "A correction of this recommendation. The pinned errata page lists none."@en ;
+    cov:clauseNumber "ERRATA" .
+
+xmlns:ErrataList a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xmlns:SpecificationDocument , markup:NormativePublication ;
+    owl:disjointWith xmlns:Recommendation , xmlns:Erratum , markup:Erratum ;
+    rdfs:label "Errata list"@en ;
+    skos:definition "The published list of corrections to this edition. A list that records no correction does not amend the recommendation."@en ;
+    cov:clauseNumber "ERRATA" ;
+    rdfs:comment "A publication in its own right, not a SubKind of markup:Erratum. The pinned list records no correction, and a list is not one erratum."@en .
+
+xmlns:amends a owl:ObjectProperty ;
+    rdfs:subPropertyOf markup:amends ;
+    rdfs:label "amends"@en ;
+    skos:definition "Relates an erratum of this recommendation to the recommendation it corrects. It is not used for a citation of another standard."@en ;
+    rdfs:domain xmlns:Erratum ;
+    rdfs:range xmlns:Recommendation .
+
+xmlns:correctionCount a owl:DatatypeProperty ;
+    rdfs:label "correction count"@en ;
+    skos:definition "How many corrections an errata list records."@en ;
+    rdfs:domain xmlns:ErrataList ;
+    rdfs:range xsd:integer .
+
+xmlns:ReferencedDocument a owl:Class , gufo:Role ;
+    rdfs:subClassOf markup:NormativePublication ;
+    owl:equivalentClass markup:ReferencedPublication ;
+    rdfs:label "Referenced document"@en ;
+    skos:definition "A document named by this recommendation. Naming it does not import its classes."@en ;
+    cov:clauseNumber "A" ;
+    rdfs:comment "The cited-publication role. Asserted superclass is the publication Kind. Not a Kind and not a SubKind."@en .
+
+xmlns:NormativeReference a owl:Class , gufo:Role ;
+    rdfs:subClassOf markup:NormativePublication ;
+    rdfs:label "Normative reference"@en ;
+    skos:definition "A document the recommendation requires readers to apply."@en ;
+    cov:clauseNumber "A" ;
+    rdfs:comment "A role of the publication Kind. Not a subclass of the referenced-publication role, and not a Kind."@en .
+
+xmlns:NonNormativeReference a owl:Class , gufo:Role ;
+    rdfs:subClassOf markup:NormativePublication ;
+    owl:disjointWith xmlns:NormativeReference ;
+    rdfs:label "Non-normative reference"@en ;
+    skos:definition "A document cited as history or background. It does not amend this edition."@en ;
+    cov:clauseNumber "B" ;
+    rdfs:comment "A role of the publication Kind. Direct superclass is not another role."@en .
+
+xmlns:cites a owl:ObjectProperty ;
+    rdfs:label "cites"@en ;
+    skos:definition "Relates this recommendation to a document it names."@en ;
+    rdfs:domain xmlns:Recommendation ;
+    rdfs:range xmlns:ReferencedDocument .
+
+xmlns:NamespaceConstraint a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    owl:disjointWith xml1:WellFormednessConstraint ;
+    rdfs:label "Namespace constraint"@en ;
+    skos:definition "A rule that a document conforming to this recommendation must follow. It is not an XML well-formedness constraint: an XML-well-formed document may break it."@en ;
+    cov:clauseNumber "1.1" ;
+    rdfs:comment "Different identity from xml1:WellFormednessConstraint. The XML class applies to every well-formed XML document. That axiom is false of a namespace constraint."@en .
+
+xmlns:Production a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "Production"@en ;
+    skos:definition "A grammar production of this recommendation. Where the nonterminal name matches an XML nonterminal, the language is a subset of the XML language."@en ;
+    cov:clauseNumber "1.1" .
+
+xmlns:NormativeProduction a owl:Class ;
+    rdfs:subClassOf xmlns:Production ;
+    rdfs:label "Normative production"@en ;
+    skos:definition "A production that conforming documents use."@en ;
+    cov:clauseNumber "1.1" .
+
+xmlns:OrphanedProduction a owl:Class ;
+    rdfs:subClassOf xmlns:Production ;
+    owl:disjointWith xmlns:NormativeProduction ;
+    rdfs:label "Orphaned production"@en ;
+    skos:definition "A production kept so that references to the undated specification still resolve. It is not used to decide which names are legal."@en ;
+    cov:clauseNumber "F" ;
+    cov:clauseNumber "NT-5" .
+
+xmlns:Rfc2119Keyword a owl:Class , gufo:AbstractIndividualType ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf (
+            xmlns:kwMust xmlns:kwMustNot xmlns:kwRequired
+            xmlns:kwShould xmlns:kwShouldNot xmlns:kwMay
+        )
+    ] ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "RFC 2119 keyword"@en ;
+    skos:definition "The closed set of requirement words whose emphasized uses in this recommendation are read as in RFC 2119."@en ;
+    cov:clauseNumber "1.1" .
+
+xmlns:kwMust a gufo:AbstractIndividual ; rdfs:label "MUST"@en .
+xmlns:kwMustNot a gufo:AbstractIndividual ; rdfs:label "MUST NOT"@en .
+xmlns:kwRequired a gufo:AbstractIndividual ; rdfs:label "REQUIRED"@en .
+xmlns:kwShould a gufo:AbstractIndividual ; rdfs:label "SHOULD"@en .
+xmlns:kwShouldNot a gufo:AbstractIndividual ; rdfs:label "SHOULD NOT"@en .
+xmlns:kwMay a gufo:AbstractIndividual ; rdfs:label "MAY"@en .
+
+xmlns:Namespaces10ThirdEdition a xmlns:Recommendation ;
+    rdfs:label "Namespaces in XML 1.0 (Third Edition)"@en ;
+    skos:definition "The W3C Recommendation of 8 December 2009. Its errata list records no correction, so the published edition is the in-force text."@en ;
+    cov:clauseNumber "1.0" .

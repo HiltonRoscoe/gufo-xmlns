@@ -1,0 +1,40 @@
+@prefix xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#> .
+@prefix xml1:  <https://hiltonroscoe.com/ns/gufo/xml#> .
+@prefix owl:   <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct:   <http://purl.org/dc/terms/> .
+@prefix dc:    <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xmlns#names-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xmlns#names> ;
+    dc:title "gUFO-XMLNS qualified-name example"@en ;
+    dct:created "2026-11-19"^^xsd:date ;
+    rdfs:comment """
+        One unprefixed name, one prefixed name, and one XML name with two
+        colons. The two-colon name is the negative probe: it stays an XML
+        name and is not a qualified name or an NCName.
+    """@en .
+
+xmlns:priceLocal a xmlns:LocalPart , xmlns:NCName , xmlns:LocalName ;
+    xmlns:lexicalForm "price" ;
+    rdfs:label "local part price"@en .
+
+xmlns:priceQ a xmlns:UnprefixedName , xmlns:QName , xmlns:NCName , xmlns:LocalPart ;
+    xmlns:lexicalForm "price" ;
+    xmlns:hasLocalPart xmlns:priceLocal ;
+    rdfs:label "unprefixed name price"@en .
+
+xmlns:ediLocal a xmlns:LocalPart , xmlns:NCName , xmlns:LocalName ;
+    xmlns:lexicalForm "item" ;
+    rdfs:label "local part item"@en .
+
+xmlns:ediQ a xmlns:PrefixedName , xmlns:QName ;
+    xmlns:lexicalForm "edi:item" ;
+    xmlns:usesPrefix xmlns:prefixEdi ;
+    xmlns:hasLocalPart xmlns:ediLocal ;
+    rdfs:label "prefixed name edi:item"@en .
+
+xmlns:twoColon a xml1:Name , xmlns:MultipleColonName ;
+    xmlns:lexicalForm "a:b:c" ;
+    rdfs:label "XML name with two colons"@en .

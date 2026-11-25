@@ -1,0 +1,76 @@
+@prefix xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix dc:   <http://purl.org/dc/elements/1.1/> .
+
+# Competency-question catalog for the concepts phase. The executable form is
+# the CqSpec list loaded from this file. The local name is the CqSpec id.
+# This file is not part of the reasoned OWL ontology.
+<https://hiltonroscoe.com/ns/gufo/xmlns#concepts-cq> a owl:Ontology ;
+    dc:title "gUFO-XMLNS concepts competency questions"@en ;
+    dct:created "2026-11-20"^^xsd:date .
+
+xmlns:CompetencyQuestion a owl:Class ;
+    rdfs:label "Competency Question"@en ;
+    rdfs:comment "A competency question for the ontology, with its SPARQL form and expected answer."@en .
+
+xmlns:sparqlQuery a owl:AnnotationProperty ;
+    rdfs:label "SPARQL query"@en ;
+    rdfs:comment "The executable SPARQL form of a competency question."@en .
+
+xmlns:expectedAnswer a owl:AnnotationProperty ;
+    rdfs:label "expected answer"@en ;
+    rdfs:comment "The expected answer to a competency question (a true/false statement for ASK, or an expected row count for SELECT)."@en .
+
+xmlns:same-spelling-is-identical a xmlns:CompetencyQuestion ;
+    rdfs:label "Are two namespace names with the same spelling identical?"@en ;
+    xmlns:sparqlQuery """
+        PREFIX xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#>
+        ASK WHERE { xmlns:booksNs xmlns:identicalTo xmlns:booksNsAgain }
+    """ ;
+    xmlns:expectedAnswer "True: xmlns:booksNs is identical to xmlns:booksNsAgain." .
+
+xmlns:case-is-not-identical a xmlns:CompetencyQuestion ;
+    rdfs:label "Are namespace names that differ only in case identical?"@en ;
+    xmlns:sparqlQuery """
+        PREFIX xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#>
+        ASK WHERE { xmlns:booksNs xmlns:identicalTo xmlns:booksNsCase }
+    """ ;
+    xmlns:expectedAnswer "False: xmlns:booksNs is not identical to xmlns:booksNsCase." .
+
+xmlns:relative-is-namespace-name a xmlns:CompetencyQuestion ;
+    rdfs:label "Is a relative URI reference a namespace name?"@en ;
+    xmlns:sparqlQuery """
+        PREFIX xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#>
+        ASK WHERE { xmlns:relativeNs a xmlns:NamespaceName }
+    """ ;
+    xmlns:expectedAnswer "True: xmlns:relativeNs is a namespace name." .
+
+xmlns:empty-string-is-not-namespace-name a xmlns:CompetencyQuestion ;
+    rdfs:label "Is the empty string a namespace name?"@en ;
+    xmlns:sparqlQuery """
+        PREFIX xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#>
+        ASK WHERE { xmlns:emptyDefaultValue a xmlns:NamespaceName }
+    """ ;
+    xmlns:expectedAnswer "False: the empty string is not a namespace name." .
+
+xmlns:absence-is-not-namespace-name a xmlns:CompetencyQuestion ;
+    rdfs:label "Is the absence of a namespace a namespace name?"@en ;
+    xmlns:sparqlQuery """
+        PREFIX xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#>
+        ASK WHERE { xmlns:noNamespaceName a xmlns:NamespaceName }
+    """ ;
+    xmlns:expectedAnswer "False: xmlns:noNamespaceName is not a namespace name." .
+
+xmlns:expanded-name-is-not-element-type a xmlns:CompetencyQuestion ;
+    rdfs:label "Is an expanded name an element type?"@en ;
+    xmlns:sparqlQuery """
+        PREFIX xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#>
+        PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
+        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+        ASK WHERE { xmlns:ExpandedName rdfs:subClassOf xml1:ElementType }
+    """ ;
+    xmlns:expectedAnswer "False: an expanded name is not an element type." .

@@ -1,0 +1,154 @@
+@prefix xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix xml1:  <https://hiltonroscoe.com/ns/gufo/xml#> .
+@prefix gufo:  <http://purl.org/nemo/gufo#> .
+@prefix owl:   <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:  <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct:   <http://purl.org/dc/terms/> .
+@prefix dc:    <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xmlns#concepts> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xmlns#> , <http://purl.org/nemo/gufo#> ;
+    dc:title "gUFO-XMLNS namespace concepts"@en ;
+    dct:created "2026-11-19"^^xsd:date ;
+    rdfs:comment """
+        Phase 2. Section 2: namespace, expanded name, local name, namespace
+        name, empty-string prohibition, deprecated relative references, and
+        character-string identity of namespace names. Reference choices are
+        the ones stated in foundational.ttl. An expanded name is not an
+        XML element type. No SGML import.
+    """@en .
+
+xmlns:lexicalForm a owl:DatatypeProperty ;
+    rdfs:label "lexical form"@en ;
+    skos:definition "The character sequence of a name or a namespace name. Identity of namespace names is identity of this sequence."@en ;
+    rdfs:range xsd:string ;
+    cov:clauseNumber "2.3" .
+
+xmlns:XMLNamespace a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "XML namespace"@en ;
+    skos:definition "A vocabulary of element and attribute names identified by a URI reference."@en ;
+    cov:clauseNumber "2.1" ;
+    rdfs:comment "Spec-specific abstract individual. Not an XML document and not an element type."@en .
+
+xmlns:identifiedBy a owl:ObjectProperty ;
+    rdfs:label "identified by"@en ;
+    skos:definition "Relates a namespace to the one namespace name that identifies it."@en ;
+    rdfs:domain xmlns:XMLNamespace ;
+    rdfs:range xmlns:NamespaceName ;
+    cov:clauseNumber "2.1" .
+
+xmlns:XMLNamespace rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty xmlns:identifiedBy ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass xmlns:NamespaceName
+    ] .
+
+xmlns:NamespaceName a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "Namespace name"@en ;
+    skos:definition "The URI reference that identifies a namespace. The empty string is a legal URI reference and is not a namespace name. A relative reference may appear, and its use is deprecated."@en ;
+    cov:clauseNumber "2.1" ;
+    cov:clauseNumber "2.2" .
+
+xmlns:AbsentNamespaceName a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:disjointWith xmlns:NamespaceName ;
+    rdfs:label "Absent namespace name"@en ;
+    skos:definition "The state in which a name is not in a namespace, so the namespace-name part has no value. This is not the empty string."@en ;
+    cov:clauseNumber "2.1" .
+
+xmlns:EmptyString a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:disjointWith xmlns:NamespaceName , xmlns:AbsentNamespaceName ;
+    rdfs:label "Empty string"@en ;
+    skos:definition "The empty character sequence. It is not a namespace name. As the value of a default-namespace declaration it removes the default namespace."@en ;
+    cov:clauseNumber "2.2" ;
+    cov:clauseNumber "6.2" .
+
+xmlns:ScopeNamespace a owl:Class ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:unionOf ( xmlns:NamespaceName xmlns:AbsentNamespaceName )
+    ] ;
+    rdfs:label "Namespace slot"@en ;
+    skos:definition "Either a namespace name or the explicit absence of one."@en ;
+    cov:clauseNumber "2.1" .
+
+xmlns:RelativeNamespaceName a owl:Class ;
+    rdfs:subClassOf xmlns:NamespaceName ;
+    rdfs:label "Relative namespace name"@en ;
+    skos:definition "A namespace name that is a relative URI reference. The recommendation deprecates that use and does not forbid the string."@en ;
+    cov:clauseNumber "2.2" ;
+    rdfs:comment "Deprecation is not a prohibition. A relative name remains a namespace name."@en .
+
+xmlns:PercentEscapedNamespaceName a owl:Class ;
+    rdfs:subClassOf xmlns:NamespaceName ;
+    rdfs:label "Percent-escaped namespace name"@en ;
+    skos:definition "A namespace name whose characters include a percent-escape. Such names are discouraged. Comparison does not decode the escape, so the escaped and unescaped spellings are different names."@en ;
+    cov:clauseNumber "2.3" .
+
+xmlns:LocalName a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "Local name"@en ;
+    skos:definition "The local part of a name, whether or not the name is in a namespace."@en ;
+    cov:clauseNumber "2.1" .
+
+xmlns:ExpandedName a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty xmlns:hasNamespaceName ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass xmlns:ScopeNamespace
+    ] ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty xmlns:hasLocalName ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass xmlns:LocalName
+    ] ;
+    rdfs:label "Expanded name"@en ;
+    skos:definition "The pair of a namespace slot and a local name. It is the name applications compare. It is not an XML element type and not a qualified name."@en ;
+    cov:clauseNumber "2.1" ;
+    rdfs:comment "Different identity from xml1:ElementType. DTD validation still uses the uninterpreted name."@en .
+
+xmlns:hasNamespaceName a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "has namespace name"@en ;
+    skos:definition "The namespace slot of an expanded name or of a qualified-name use."@en ;
+    rdfs:range xmlns:ScopeNamespace ;
+    cov:clauseNumber "2.1" .
+
+xmlns:hasLocalName a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "has local name"@en ;
+    skos:definition "The local-name part of an expanded name."@en ;
+    rdfs:range xmlns:LocalName ;
+    cov:clauseNumber "2.1" .
+
+xmlns:identicalTo a owl:ObjectProperty , owl:SymmetricProperty ;
+    rdfs:label "identical namespace name"@en ;
+    skos:definition "Holds between namespace names exactly when their character sequences are the same. Comparison is case-sensitive and does not encode or decode percent-escapes."@en ;
+    rdfs:domain xmlns:NamespaceName ;
+    rdfs:range xmlns:NamespaceName ;
+    cov:clauseNumber "2.3" .
+
+xmlns:noNamespaceName a xmlns:AbsentNamespaceName ;
+    rdfs:label "no namespace name"@en ;
+    skos:definition "The single absent value used when a name is not in a namespace."@en ;
+    cov:clauseNumber "2.1" .
+
+xmlns:nsXml a xmlns:NamespaceName ;
+    xmlns:lexicalForm "http://www.w3.org/XML/1998/namespace" ;
+    rdfs:label "XML namespace name"@en ;
+    skos:definition "The namespace name to which the prefix xml is bound by definition."@en ;
+    cov:clauseNumber "xmlReserved" .
+
+xmlns:nsXmlns a xmlns:NamespaceName ;
+    xmlns:lexicalForm "http://www.w3.org/2000/xmlns/" ;
+    rdfs:label "xmlns namespace name"@en ;
+    skos:definition "The namespace name to which the prefix xmlns is bound by definition."@en ;
+    cov:clauseNumber "xmlReserved" .

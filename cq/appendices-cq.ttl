@@ -1,0 +1,58 @@
+@prefix xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix dc:   <http://purl.org/dc/elements/1.1/> .
+
+# Competency-question catalog for the appendices phase. The executable form
+# is the CqSpec list loaded from this file. The local name is the CqSpec id.
+# This file is not part of the reasoned OWL ontology.
+<https://hiltonroscoe.com/ns/gufo/xmlns#appendices-cq> a owl:Ontology ;
+    dc:title "gUFO-XMLNS appendices competency questions"@en ;
+    dct:created "2026-11-20"^^xsd:date .
+
+xmlns:CompetencyQuestion a owl:Class ;
+    rdfs:label "Competency Question"@en ;
+    rdfs:comment "A competency question for the ontology, with its SPARQL form and expected answer."@en .
+
+xmlns:sparqlQuery a owl:AnnotationProperty ;
+    rdfs:label "SPARQL query"@en ;
+    rdfs:comment "The executable SPARQL form of a competency question."@en .
+
+xmlns:expectedAnswer a owl:AnnotationProperty ;
+    rdfs:label "expected answer"@en ;
+    rdfs:comment "The expected answer to a competency question (a true/false statement for ASK, or an expected row count for SELECT)."@en .
+
+xmlns:orphan-is-not-normative a xmlns:CompetencyQuestion ;
+    rdfs:label "Is the orphaned NCNameChar production normative?"@en ;
+    xmlns:sparqlQuery """
+        PREFIX xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#>
+        ASK WHERE { xmlns:GS_NCNameChar a xmlns:NormativeProduction }
+    """ ;
+    xmlns:expectedAnswer "False: xmlns:GS_NCNameChar is not a normative production." .
+
+xmlns:ncname-production-is-normative a xmlns:CompetencyQuestion ;
+    rdfs:label "Is the NCName production normative?"@en ;
+    xmlns:sparqlQuery """
+        PREFIX xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#>
+        ASK WHERE { xmlns:GS_NCName a xmlns:NormativeProduction }
+    """ ;
+    xmlns:expectedAnswer "True: xmlns:GS_NCName is a normative production." .
+
+xmlns:historical-errata-are-not-amendments a xmlns:CompetencyQuestion ;
+    rdfs:label "Does the first-edition errata list amend this edition?"@en ;
+    xmlns:sparqlQuery """
+        PREFIX xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#>
+        ASK WHERE { xmlns:refErrata10 xmlns:amends xmlns:Namespaces10ThirdEdition }
+    """ ;
+    xmlns:expectedAnswer "False: xmlns:refErrata10 does not amend this edition." .
+
+xmlns:errata-amend-nothing a xmlns:CompetencyQuestion ;
+    rdfs:label "Does any erratum amend this edition?"@en ;
+    xmlns:sparqlQuery """
+        PREFIX xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#>
+        ASK WHERE { ?erratum xmlns:amends xmlns:Namespaces10ThirdEdition }
+    """ ;
+    xmlns:expectedAnswer "False: nothing amends this edition." .

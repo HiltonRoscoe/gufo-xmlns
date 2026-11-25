@@ -1,0 +1,63 @@
+@prefix xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#> .
+@prefix owl:   <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct:   <http://purl.org/dc/terms/> .
+@prefix dc:    <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xmlns#concepts-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xmlns#concepts> ;
+    dc:title "gUFO-XMLNS concepts example"@en ;
+    dct:created "2026-11-19"^^xsd:date ;
+    rdfs:comment """
+        Two spellings that differ only by case are different namespace names.
+        A second individual with the same characters is identical. The empty
+        string is not a namespace name. A relative reference still is one.
+    """@en .
+
+xmlns:booksNs a xmlns:NamespaceName ;
+    xmlns:lexicalForm "http://example.test/books" ;
+    xmlns:identicalTo xmlns:booksNsAgain ;
+    owl:differentFrom xmlns:booksNsCase , xmlns:booksNsEscaped , xmlns:relativeNs ,
+        xmlns:noNamespaceName , xmlns:emptyDefaultValue , xmlns:nsXml , xmlns:nsXmlns ;
+    rdfs:label "books namespace name"@en .
+
+xmlns:booksNsAgain a xmlns:NamespaceName ;
+    xmlns:lexicalForm "http://example.test/books" ;
+    xmlns:identicalTo xmlns:booksNs ;
+    rdfs:label "same books spelling"@en .
+
+xmlns:booksNsCase a xmlns:NamespaceName ;
+    xmlns:lexicalForm "http://example.test/Books" ;
+    owl:differentFrom xmlns:booksNs ;
+    rdfs:label "books spelling that differs by case"@en .
+
+xmlns:booksNsEscaped a xmlns:PercentEscapedNamespaceName , xmlns:NamespaceName ;
+    xmlns:lexicalForm "http://example.test/a%2Fb" ;
+    owl:differentFrom xmlns:booksNsPlain ;
+    rdfs:label "percent-escaped spelling"@en .
+
+xmlns:booksNsPlain a xmlns:NamespaceName ;
+    xmlns:lexicalForm "http://example.test/a/b" ;
+    rdfs:label "unescaped spelling"@en .
+
+xmlns:relativeNs a xmlns:RelativeNamespaceName , xmlns:NamespaceName ;
+    xmlns:lexicalForm "books/schema" ;
+    rdfs:label "deprecated relative namespace name"@en .
+
+xmlns:emptyDefaultValue a xmlns:EmptyString ;
+    xmlns:lexicalForm "" ;
+    rdfs:label "empty string"@en .
+
+xmlns:booksVocab a xmlns:XMLNamespace ;
+    xmlns:identifiedBy xmlns:booksNs ;
+    rdfs:label "books namespace"@en .
+
+xmlns:titleLocal a xmlns:LocalName ;
+    xmlns:lexicalForm "title" ;
+    rdfs:label "local name title"@en .
+
+xmlns:titleExpanded a xmlns:ExpandedName ;
+    xmlns:hasNamespaceName xmlns:booksNs ;
+    xmlns:hasLocalName xmlns:titleLocal ;
+    rdfs:label "expanded name of title"@en .

@@ -1,0 +1,20 @@
+@prefix xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#> .
+@prefix owl:   <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct:   <http://purl.org/dc/terms/> .
+@prefix dc:    <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xmlns#using-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xmlns#using> ;
+    dc:title "gUFO-XMLNS using-names example"@en ;
+    dct:created "2026-11-19"^^xsd:date ;
+    rdfs:comment """
+        The prefix-declared constraint as an individual. This file does not
+        create a namespace-well-formed element: that class needs an effective
+        default, which the next module states. The ordinary attribute that is
+        not a declaration lives in the declarations example.
+    """@en .
+
+xmlns:samplePrefixDeclared a xmlns:PrefixDeclaredConstraint ;
+    rdfs:label "prefix declared"@en .

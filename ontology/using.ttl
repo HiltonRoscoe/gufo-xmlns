@@ -1,0 +1,270 @@
+@prefix xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix xml1:  <https://hiltonroscoe.com/ns/gufo/xml#> .
+@prefix gufo:  <http://purl.org/nemo/gufo#> .
+@prefix owl:   <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:  <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct:   <http://purl.org/dc/terms/> .
+@prefix dc:    <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xmlns#using> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xmlns#names> ,
+                <https://hiltonroscoe.com/ns/gufo/xml#logical> ,
+                <http://purl.org/nemo/gufo#> ;
+    dc:title "gUFO-XMLNS using qualified names"@en ;
+    dct:created "2026-11-19"^^xsd:date ;
+    rdfs:comment """
+        Phase 5. Section 5. Element and attribute names in a namespace-well-formed
+        document are qualified names. The same-named tag and declaration
+        productions narrow the XML productions. A namespace-well-formed element
+        still has exactly one XML element type. The expanded name is a second
+        object. DTD validation reads the uninterpreted name. Content particles
+        and mixed content are not Kinds, so their narrowings are not SubKinds.
+        Reference choices are the ones stated in foundational.ttl.
+    """@en .
+
+xmlns:hasQualifiedName a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "has qualified name"@en ;
+    skos:definition "The qualified name used as an element name or as an ordinary attribute name."@en ;
+    rdfs:range xmlns:QName ;
+    cov:clauseNumber "5" .
+
+xmlns:hasExpandedName a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "has expanded name"@en ;
+    skos:definition "The expanded name assigned to an element or an ordinary attribute."@en ;
+    rdfs:range xmlns:ExpandedName ;
+    cov:clauseNumber "5" .
+
+xmlns:attributeLexicalName a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "attribute lexical name"@en ;
+    skos:definition "The attribute name as written, including a prefix and a colon when the name has them."@en ;
+    rdfs:domain xml1:Attribute ;
+    rdfs:range xsd:string ;
+    cov:clauseNumber "5" .
+
+xmlns:NamespaceWellFormedElement a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xml1:Element ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty xmlns:hasQualifiedName ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass xmlns:QName
+    ] ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty xmlns:hasExpandedName ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass xmlns:ExpandedName
+    ] ;
+    rdfs:label "Namespace-well-formed element"@en ;
+    skos:definition "An XML element whose name is a qualified name and which carries one expanded name in addition to its one element type."@en ;
+    cov:clauseNumber "5" ;
+    rdfs:comment "Narrowing of xml1:Element. The element type remains the DTD type. The expanded name does not replace it."@en .
+
+xmlns:ElementQualifiedName a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xmlns:QName ;
+    owl:disjointWith xmlns:AttributeQualifiedName ;
+    rdfs:label "Element qualified name"@en ;
+    skos:definition "A qualified name used as the name of an element."@en ;
+    cov:clauseNumber "5" .
+
+xmlns:AttributeQualifiedName a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xmlns:QName ;
+    rdfs:label "Attribute qualified name"@en ;
+    skos:definition "A qualified name used as the name of an ordinary attribute. A namespace declaration uses the reserved attribute-name productions instead."@en ;
+    cov:clauseNumber "5" .
+
+# Element names must not use the prefix xmlns.
+[ a owl:Class ;
+  owl:intersectionOf (
+    xmlns:ElementQualifiedName
+    [ a owl:Restriction ;
+      owl:onProperty xmlns:usesPrefix ;
+      owl:hasValue xmlns:prefixXmlns ]
+  )
+] rdfs:subClassOf [
+    a owl:Class ;
+    owl:complementOf xmlns:ElementQualifiedName
+] .
+
+# An ordinary attribute whose spelling is xmlns:something is a declaration, not a qualified name.
+[ a owl:Class ;
+  owl:intersectionOf (
+    xmlns:AttributeQualifiedName
+    [ a owl:Restriction ;
+      owl:onProperty xmlns:usesPrefix ;
+      owl:hasValue xmlns:prefixXmlns ]
+  )
+] rdfs:subClassOf [
+    a owl:Class ;
+    owl:complementOf xmlns:AttributeQualifiedName
+] .
+
+xmlns:OrdinaryAttribute a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xml1:Attribute ;
+    owl:disjointWith xmlns:NamespaceDeclaration ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty xmlns:hasQualifiedName ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass xmlns:AttributeQualifiedName
+    ] ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty xmlns:hasExpandedName ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass xmlns:ExpandedName
+    ] ;
+    rdfs:label "Ordinary attribute"@en ;
+    skos:definition "An XML attribute that is not a namespace declaration. Its name is a qualified name."@en ;
+    cov:clauseNumber "5" ;
+    rdfs:comment "Narrowing of xml1:Attribute, disjoint from the reserved declaration attributes."@en .
+
+xmlns:NamespaceStartTag a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xml1:StartTag ;
+    rdfs:label "Namespace start-tag"@en ;
+    skos:definition "A start-tag whose element name is a qualified name. The production matches a subset of the XML start-tag."@en ;
+    cov:clauseNumber "NT-12" .
+
+xmlns:NamespaceEndTag a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xml1:EndTag ;
+    rdfs:label "Namespace end-tag"@en ;
+    skos:definition "An end-tag whose element name is a qualified name."@en ;
+    cov:clauseNumber "NT-13" .
+
+xmlns:NamespaceEmptyElemTag a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xml1:EmptyElemTag ;
+    rdfs:label "Namespace empty-element tag"@en ;
+    skos:definition "An empty-element tag whose element name is a qualified name."@en ;
+    cov:clauseNumber "NT-14" .
+
+xmlns:NamespaceDocumentTypeDeclaration a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xml1:DocumentTypeDeclaration ;
+    rdfs:label "Namespace document type declaration"@en ;
+    skos:definition "A document type declaration whose root name is a qualified name. The name is not interpreted as an expanded name."@en ;
+    cov:clauseNumber "NT-16" .
+
+xmlns:NamespaceElementDeclaration a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xml1:ElementDeclaration ;
+    rdfs:label "Namespace element declaration"@en ;
+    skos:definition "An element declaration whose name is a qualified name. DTD validation matches that uninterpreted name."@en ;
+    cov:clauseNumber "NT-17" .
+
+xmlns:NamespaceContentParticle a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xml1:ContentParticle , gufo:AbstractIndividual ;
+    rdfs:label "Namespace content particle"@en ;
+    skos:definition "A content particle whose element-type name, when it has one, is a qualified name and is not given an expanded name."@en ;
+    cov:clauseNumber "NT-18" .
+
+xmlns:NamespaceMixedContent a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xml1:MixedContent , gufo:AbstractIndividual ;
+    rdfs:label "Namespace mixed content"@en ;
+    skos:definition "A mixed-content specification whose element-type names are qualified names and are not expanded."@en ;
+    cov:clauseNumber "NT-19" .
+
+xmlns:NamespaceAttributeListDeclaration a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xml1:AttributeListDeclaration ;
+    rdfs:label "Namespace attribute-list declaration"@en ;
+    skos:definition "An attribute-list declaration whose element-type name is a qualified name. The DTD does not expand it."@en ;
+    cov:clauseNumber "NT-20" .
+
+xmlns:NamespaceAttributeDefinition a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xml1:AttributeDefinition ;
+    rdfs:label "Namespace attribute definition"@en ;
+    skos:definition "An attribute definition whose attribute name is a qualified name. The DTD matches that spelling."@en ;
+    cov:clauseNumber "NT-21" .
+
+xmlns:UninterpretedNameConstraint a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xmlns:NamespaceConstraint ;
+    rdfs:label "Uninterpreted name constraint"@en ;
+    skos:definition "DTD validation is not namespace-aware. It constrains the qualified name as written. The same prefixes must be used in the DTD as in the instance. A fixed namespace attribute can constrain a namespace only indirectly."@en ;
+    cov:clauseNumber "5" .
+
+xmlns:PrefixDeclaredConstraint a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xmlns:NamespaceConstraint ;
+    rdfs:label "Prefix declared"@en ;
+    skos:definition "A prefix other than xml or xmlns must be declared on the element where it is used or on an ancestor. The nearest such declaration supplies the binding. Which ancestor is nearest is a tree constraint."@en ;
+    cov:clauseNumber "nsc-NSDeclared" ;
+    cov:clauseNumber "6.1" .
+
+xmlns:GS_STag a xmlns:NormativeProduction ;
+    xmlns:normative true ;
+    xmlns:narrows xml1:GS_STag ;
+    rdfs:label "STag"@en ;
+    skos:definition "A start-tag whose name is a qualified name."@en ;
+    xmlns:tokenName "STag" ;
+    cov:clauseNumber "NT-12" .
+
+xmlns:GS_ETag a xmlns:NormativeProduction ;
+    xmlns:normative true ;
+    xmlns:narrows xml1:GS_ETag ;
+    rdfs:label "ETag"@en ;
+    skos:definition "An end-tag whose name is a qualified name."@en ;
+    xmlns:tokenName "ETag" ;
+    cov:clauseNumber "NT-13" .
+
+xmlns:GS_EmptyElemTag a xmlns:NormativeProduction ;
+    xmlns:normative true ;
+    xmlns:narrows xml1:GS_EmptyElemTag ;
+    rdfs:label "EmptyElemTag"@en ;
+    skos:definition "An empty-element tag whose name is a qualified name."@en ;
+    xmlns:tokenName "EmptyElemTag" ;
+    cov:clauseNumber "NT-14" .
+
+xmlns:GS_Attribute a xmlns:NormativeProduction ;
+    xmlns:normative true ;
+    xmlns:narrows xml1:GS_Attribute ;
+    rdfs:label "Attribute"@en ;
+    skos:definition "Either a namespace declaration or an ordinary attribute whose name is a qualified name."@en ;
+    xmlns:tokenName "Attribute" ;
+    cov:clauseNumber "NT-15" .
+
+xmlns:GS_doctypedecl a xmlns:NormativeProduction ;
+    xmlns:normative true ;
+    xmlns:narrows xml1:GS_doctypedecl ;
+    rdfs:label "doctypedecl"@en ;
+    skos:definition "A document type declaration whose root name is a qualified name."@en ;
+    xmlns:tokenName "doctypedecl" ;
+    cov:clauseNumber "NT-16" .
+
+xmlns:GS_elementdecl a xmlns:NormativeProduction ;
+    xmlns:normative true ;
+    xmlns:narrows xml1:GS_elementdecl ;
+    rdfs:label "elementdecl"@en ;
+    skos:definition "An element declaration whose name is a qualified name."@en ;
+    xmlns:tokenName "elementdecl" ;
+    cov:clauseNumber "NT-17" .
+
+xmlns:GS_cp a xmlns:NormativeProduction ;
+    xmlns:normative true ;
+    xmlns:narrows xml1:GS_cp ;
+    rdfs:label "cp"@en ;
+    skos:definition "A content particle whose element-type name is a qualified name."@en ;
+    xmlns:tokenName "cp" ;
+    cov:clauseNumber "NT-18" .
+
+xmlns:GS_Mixed a xmlns:NormativeProduction ;
+    xmlns:normative true ;
+    xmlns:narrows xml1:GS_Mixed ;
+    rdfs:label "Mixed"@en ;
+    skos:definition "A mixed-content specification whose element-type names are qualified names."@en ;
+    xmlns:tokenName "Mixed" ;
+    cov:clauseNumber "NT-19" .
+
+xmlns:GS_AttlistDecl a xmlns:NormativeProduction ;
+    xmlns:normative true ;
+    xmlns:narrows xml1:GS_AttlistDecl ;
+    rdfs:label "AttlistDecl"@en ;
+    skos:definition "An attribute-list declaration whose element-type name is a qualified name."@en ;
+    xmlns:tokenName "AttlistDecl" ;
+    cov:clauseNumber "NT-20" .
+
+xmlns:GS_AttDef a xmlns:NormativeProduction ;
+    xmlns:normative true ;
+    xmlns:narrows xml1:GS_AttDef ;
+    rdfs:label "AttDef"@en ;
+    skos:definition "An attribute definition whose name is a qualified name."@en ;
+    xmlns:tokenName "AttDef" ;
+    cov:clauseNumber "NT-21" .

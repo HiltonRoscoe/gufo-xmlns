@@ -1,0 +1,24 @@
+@prefix xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#> .
+@prefix owl:   <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct:   <http://purl.org/dc/terms/> .
+@prefix dc:    <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xmlns#closure> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xmlns#> ,
+                <https://hiltonroscoe.com/ns/gufo/xmlns#concepts> ,
+                <https://hiltonroscoe.com/ns/gufo/xmlns#declarations> ,
+                <https://hiltonroscoe.com/ns/gufo/xmlns#names> ,
+                <https://hiltonroscoe.com/ns/gufo/xmlns#using> ,
+                <https://hiltonroscoe.com/ns/gufo/xmlns#applying> ,
+                <https://hiltonroscoe.com/ns/gufo/xmlns#conformance> ,
+                <https://hiltonroscoe.com/ns/gufo/xmlns#appendices> ,
+                <http://purl.org/nemo/gufo#> ;
+    dc:title "gUFO-XMLNS import closure"@en ;
+    dct:created "2026-11-19"^^xsd:date ;
+    rdfs:comment """
+        Integration ontology. Imports every terminological module and not
+        the examples, the smoke ontology, or the SGML ontology.
+        The base IRI stays the foundational module.
+    """@en .

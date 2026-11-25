@@ -1,0 +1,24 @@
+@prefix xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#> .
+@prefix xml1:  <https://hiltonroscoe.com/ns/gufo/xml#> .
+@prefix gufo:  <http://purl.org/nemo/gufo#> .
+@prefix owl:   <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct:   <http://purl.org/dc/terms/> .
+@prefix dc:    <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xmlns#smoke> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> , <https://hiltonroscoe.com/ns/gufo/xml#> ;
+    dc:title "gUFO-XMLNS smoke test"@en ;
+    dct:created "2026-11-19"^^xsd:date ;
+    rdfs:comment """
+        Phase 0. One class, so the gate can run on an ontology that imports
+        gUFO and the XML 1.0 spine before any namespace axiom is added.
+        This file is not the namespaces ontology. It does not import SGML.
+        The smoke class is not a subclass of an XML class.
+    """@en .
+
+xmlns:SmokeMarker a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:Object ;
+    rdfs:label "Smoke marker"@en ;
+    rdfs:comment "Placeholder kind used only to prove the gate. The foundational module is a different ontology."@en .

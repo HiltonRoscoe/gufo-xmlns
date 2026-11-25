@@ -1,0 +1,136 @@
+@prefix xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix xml1:  <https://hiltonroscoe.com/ns/gufo/xml#> .
+@prefix gufo:  <http://purl.org/nemo/gufo#> .
+@prefix owl:   <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:  <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct:   <http://purl.org/dc/terms/> .
+@prefix dc:    <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xmlns#names> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xmlns#declarations> ,
+                <http://purl.org/nemo/gufo#> ;
+    dc:title "gUFO-XMLNS qualified names"@en ;
+    dct:created "2026-11-19"^^xsd:date ;
+    rdfs:comment """
+        Phase 4. Section 4. A qualified name is a subclass of xml1:Name.
+        A prefixed name has one prefix and one local part, each an NCName,
+        and is disjoint with NCName because it contains one colon.
+        A name with two colons is an XML name and not a qualified name.
+        Reference choices are the ones stated in foundational.ttl.
+    """@en .
+
+xmlns:QName a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xml1:Name , gufo:AbstractIndividual ;
+    owl:disjointWith xmlns:MultipleColonName ;
+    rdfs:label "Qualified name"@en ;
+    skos:definition "A name that is subject to namespace interpretation: either a prefixed name or an unprefixed name."@en ;
+    cov:clauseNumber "4" ;
+    cov:clauseNumber "NT-7" ;
+    xmlns:tokenName "QName" .
+
+xmlns:MultipleColonName a owl:Class ;
+    rdfs:subClassOf xmlns:ColonContainingName ;
+    rdfs:label "Multiple-colon name"@en ;
+    skos:definition "An XML name with two or more colons. A qualified name has at most one."@en ;
+    cov:clauseNumber "7" .
+
+xmlns:PrefixedName a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xmlns:QName ;
+    owl:disjointWith xmlns:NCName ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty xmlns:usesPrefix ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass xmlns:Prefix
+    ] ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty xmlns:hasLocalPart ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass xmlns:LocalPart
+    ] ;
+    rdfs:label "Prefixed name"@en ;
+    skos:definition "A qualified name with one prefix, a colon, and a local part. The prefix is a placeholder for a namespace name."@en ;
+    cov:clauseNumber "NT-8" ;
+    xmlns:tokenName "PrefixedName" .
+
+xmlns:UnprefixedName a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xmlns:QName , xmlns:NCName ;
+    owl:disjointWith xmlns:PrefixedName ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty xmlns:usesPrefix ;
+        owl:maxCardinality "0"^^xsd:nonNegativeInteger
+    ] ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty xmlns:hasLocalPart ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass xmlns:LocalPart
+    ] ;
+    rdfs:label "Unprefixed name"@en ;
+    skos:definition "A qualified name with no prefix. Its character sequence is an NCName."@en ;
+    cov:clauseNumber "NT-9" ;
+    xmlns:tokenName "UnprefixedName" .
+
+xmlns:LocalPart a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xmlns:NCName , xmlns:LocalName ;
+    rdfs:label "Local part"@en ;
+    skos:definition "The NCName that follows the colon of a prefixed name, or the whole of an unprefixed name."@en ;
+    cov:clauseNumber "NT-11" ;
+    xmlns:tokenName "LocalPart" .
+
+xmlns:usesPrefix a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "uses prefix"@en ;
+    skos:definition "The prefix of a prefixed name."@en ;
+    rdfs:domain xmlns:PrefixedName ;
+    rdfs:range xmlns:Prefix ;
+    cov:clauseNumber "4" .
+
+xmlns:hasLocalPart a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "has local part"@en ;
+    skos:definition "The local part of a qualified name."@en ;
+    rdfs:domain xmlns:QName ;
+    rdfs:range xmlns:LocalPart ;
+    cov:clauseNumber "4" .
+
+xmlns:GS_QName a xmlns:NormativeProduction ;
+    xmlns:normative true ;
+    xmlns:narrows xml1:GS_Name ;
+    rdfs:label "QName"@en ;
+    skos:definition "A prefixed name or an unprefixed name."@en ;
+    xmlns:tokenName "QName" ;
+    cov:clauseNumber "NT-7" .
+
+xmlns:GS_PrefixedName a xmlns:NormativeProduction ;
+    xmlns:normative true ;
+    rdfs:label "PrefixedName"@en ;
+    skos:definition "A prefix, a colon, and a local part."@en ;
+    xmlns:tokenName "PrefixedName" ;
+    cov:clauseNumber "NT-8" .
+
+xmlns:GS_UnprefixedName a xmlns:NormativeProduction ;
+    xmlns:normative true ;
+    rdfs:label "UnprefixedName"@en ;
+    skos:definition "A local part with no prefix."@en ;
+    xmlns:tokenName "UnprefixedName" ;
+    cov:clauseNumber "NT-9" .
+
+xmlns:GS_Prefix a xmlns:NormativeProduction ;
+    xmlns:normative true ;
+    xmlns:narrows xml1:GS_Name ;
+    rdfs:label "Prefix"@en ;
+    skos:definition "The prefix production, which is an NCName."@en ;
+    xmlns:tokenName "Prefix" ;
+    cov:clauseNumber "NT-10" .
+
+xmlns:GS_LocalPart a xmlns:NormativeProduction ;
+    xmlns:normative true ;
+    xmlns:narrows xml1:GS_Name ;
+    rdfs:label "LocalPart"@en ;
+    skos:definition "The local-part production, which is an NCName."@en ;
+    xmlns:tokenName "LocalPart" ;
+    cov:clauseNumber "NT-11" .

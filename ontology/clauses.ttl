@@ -1,0 +1,241 @@
+@prefix xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc:   <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xmlns#clauses> a owl:Ontology ;
+    dc:title "gUFO-XMLNS clause manifest"@en ;
+    rdfs:comment "Leaf-clause enumeration of Namespaces in XML 1.0 (Third Edition). Factual numbers and names only. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology."@en .
+
+xmlns:Clause-1 a cov:Clause ;
+    cov:clauseNumber "1" ; cov:clauseTitle "Motivation and Summary"@en ;
+    cov:isNormative true ; cov:owningPhase "P1" ; cov:isLeaf false .
+
+xmlns:Clause-2 a cov:Clause ;
+    cov:parentClause xmlns:Clause-1 ;
+    cov:clauseNumber "2" ; cov:clauseTitle "Declaring Namespaces"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf false .
+
+xmlns:Clause-6 a cov:Clause ;
+    cov:parentClause xmlns:Clause-1 ;
+    cov:clauseNumber "6" ; cov:clauseTitle "Applying Namespaces to Elements and Attributes"@en ;
+    cov:isNormative true ; cov:owningPhase "P6" ; cov:isLeaf false .
+
+xmlns:Clause-1_0 a cov:Clause ;
+    cov:parentClause xmlns:Clause-1 ;
+    cov:clauseNumber "1.0" ; cov:clauseTitle "Namespace mechanism"@en ;
+    cov:isNormative true ; cov:owningPhase "P1" ; cov:isLeaf true .
+
+xmlns:Clause-1_1 a cov:Clause ;
+    cov:parentClause xmlns:Clause-1 ;
+    cov:clauseNumber "1.1" ; cov:clauseTitle "A Note on Notation"@en ;
+    cov:isNormative true ; cov:owningPhase "P1" ; cov:isLeaf true .
+
+xmlns:Clause-2_1 a cov:Clause ;
+    cov:parentClause xmlns:Clause-2 ;
+    cov:clauseNumber "2.1" ; cov:clauseTitle "Expanded names and namespace names"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true .
+
+xmlns:Clause-2_2 a cov:Clause ;
+    cov:parentClause xmlns:Clause-2 ;
+    cov:clauseNumber "2.2" ; cov:clauseTitle "Use of URIs as namespace names"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true .
+
+xmlns:Clause-2_3 a cov:Clause ;
+    cov:parentClause xmlns:Clause-2 ;
+    cov:clauseNumber "2.3" ; cov:clauseTitle "Comparing URI references"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true .
+
+xmlns:Clause-3 a cov:Clause ;
+    cov:parentClause xmlns:Clause-1 ;
+    cov:clauseNumber "3" ; cov:clauseTitle "Declaring Namespaces"@en ;
+    cov:isNormative true ; cov:owningPhase "P3" ; cov:isLeaf true .
+
+xmlns:Clause-NT-1 a cov:Clause ;
+    cov:parentClause xmlns:Clause-3 ;
+    cov:clauseNumber "NT-1" ; cov:clauseTitle "NSAttName"@en ;
+    cov:isNormative true ; cov:owningPhase "P3" ; cov:isLeaf true .
+
+xmlns:Clause-NT-2 a cov:Clause ;
+    cov:parentClause xmlns:Clause-3 ;
+    cov:clauseNumber "NT-2" ; cov:clauseTitle "PrefixedAttName"@en ;
+    cov:isNormative true ; cov:owningPhase "P3" ; cov:isLeaf true .
+
+xmlns:Clause-NT-3 a cov:Clause ;
+    cov:parentClause xmlns:Clause-3 ;
+    cov:clauseNumber "NT-3" ; cov:clauseTitle "DefaultAttName"@en ;
+    cov:isNormative true ; cov:owningPhase "P3" ; cov:isLeaf true .
+
+xmlns:Clause-NT-4 a cov:Clause ;
+    cov:parentClause xmlns:Clause-3 ;
+    cov:clauseNumber "NT-4" ; cov:clauseTitle "NCName"@en ;
+    cov:isNormative true ; cov:owningPhase "P3" ; cov:isLeaf true .
+
+xmlns:Clause-xmlReserved a cov:Clause ;
+    cov:parentClause xmlns:Clause-3 ;
+    cov:clauseNumber "xmlReserved" ; cov:clauseTitle "Reserved Prefixes and Namespace Names"@en ;
+    cov:isNormative true ; cov:owningPhase "P3" ; cov:isLeaf true .
+
+xmlns:Clause-4 a cov:Clause ;
+    cov:parentClause xmlns:Clause-1 ;
+    cov:clauseNumber "4" ; cov:clauseTitle "Qualified Names"@en ;
+    cov:isNormative true ; cov:owningPhase "P4" ; cov:isLeaf true .
+
+xmlns:Clause-NT-7 a cov:Clause ;
+    cov:parentClause xmlns:Clause-4 ;
+    cov:clauseNumber "NT-7" ; cov:clauseTitle "QName"@en ;
+    cov:isNormative true ; cov:owningPhase "P4" ; cov:isLeaf true .
+
+xmlns:Clause-NT-8 a cov:Clause ;
+    cov:parentClause xmlns:Clause-4 ;
+    cov:clauseNumber "NT-8" ; cov:clauseTitle "PrefixedName"@en ;
+    cov:isNormative true ; cov:owningPhase "P4" ; cov:isLeaf true .
+
+xmlns:Clause-NT-9 a cov:Clause ;
+    cov:parentClause xmlns:Clause-4 ;
+    cov:clauseNumber "NT-9" ; cov:clauseTitle "UnprefixedName"@en ;
+    cov:isNormative true ; cov:owningPhase "P4" ; cov:isLeaf true .
+
+xmlns:Clause-NT-10 a cov:Clause ;
+    cov:parentClause xmlns:Clause-4 ;
+    cov:clauseNumber "NT-10" ; cov:clauseTitle "Prefix"@en ;
+    cov:isNormative true ; cov:owningPhase "P4" ; cov:isLeaf true .
+
+xmlns:Clause-NT-11 a cov:Clause ;
+    cov:parentClause xmlns:Clause-4 ;
+    cov:clauseNumber "NT-11" ; cov:clauseTitle "LocalPart"@en ;
+    cov:isNormative true ; cov:owningPhase "P4" ; cov:isLeaf true .
+
+xmlns:Clause-5 a cov:Clause ;
+    cov:parentClause xmlns:Clause-1 ;
+    cov:clauseNumber "5" ; cov:clauseTitle "Using Qualified Names"@en ;
+    cov:isNormative true ; cov:owningPhase "P5" ; cov:isLeaf true .
+
+xmlns:Clause-NT-12 a cov:Clause ;
+    cov:parentClause xmlns:Clause-5 ;
+    cov:clauseNumber "NT-12" ; cov:clauseTitle "STag"@en ;
+    cov:isNormative true ; cov:owningPhase "P5" ; cov:isLeaf true .
+
+xmlns:Clause-NT-13 a cov:Clause ;
+    cov:parentClause xmlns:Clause-5 ;
+    cov:clauseNumber "NT-13" ; cov:clauseTitle "ETag"@en ;
+    cov:isNormative true ; cov:owningPhase "P5" ; cov:isLeaf true .
+
+xmlns:Clause-NT-14 a cov:Clause ;
+    cov:parentClause xmlns:Clause-5 ;
+    cov:clauseNumber "NT-14" ; cov:clauseTitle "EmptyElemTag"@en ;
+    cov:isNormative true ; cov:owningPhase "P5" ; cov:isLeaf true .
+
+xmlns:Clause-NT-15 a cov:Clause ;
+    cov:parentClause xmlns:Clause-5 ;
+    cov:clauseNumber "NT-15" ; cov:clauseTitle "Attribute"@en ;
+    cov:isNormative true ; cov:owningPhase "P5" ; cov:isLeaf true .
+
+xmlns:Clause-NT-16 a cov:Clause ;
+    cov:parentClause xmlns:Clause-5 ;
+    cov:clauseNumber "NT-16" ; cov:clauseTitle "doctypedecl"@en ;
+    cov:isNormative true ; cov:owningPhase "P5" ; cov:isLeaf true .
+
+xmlns:Clause-NT-17 a cov:Clause ;
+    cov:parentClause xmlns:Clause-5 ;
+    cov:clauseNumber "NT-17" ; cov:clauseTitle "elementdecl"@en ;
+    cov:isNormative true ; cov:owningPhase "P5" ; cov:isLeaf true .
+
+xmlns:Clause-NT-18 a cov:Clause ;
+    cov:parentClause xmlns:Clause-5 ;
+    cov:clauseNumber "NT-18" ; cov:clauseTitle "cp"@en ;
+    cov:isNormative true ; cov:owningPhase "P5" ; cov:isLeaf true .
+
+xmlns:Clause-NT-19 a cov:Clause ;
+    cov:parentClause xmlns:Clause-5 ;
+    cov:clauseNumber "NT-19" ; cov:clauseTitle "Mixed"@en ;
+    cov:isNormative true ; cov:owningPhase "P5" ; cov:isLeaf true .
+
+xmlns:Clause-NT-20 a cov:Clause ;
+    cov:parentClause xmlns:Clause-5 ;
+    cov:clauseNumber "NT-20" ; cov:clauseTitle "AttlistDecl"@en ;
+    cov:isNormative true ; cov:owningPhase "P5" ; cov:isLeaf true .
+
+xmlns:Clause-NT-21 a cov:Clause ;
+    cov:parentClause xmlns:Clause-5 ;
+    cov:clauseNumber "NT-21" ; cov:clauseTitle "AttDef"@en ;
+    cov:isNormative true ; cov:owningPhase "P5" ; cov:isLeaf true .
+
+xmlns:Clause-nsc-NSDeclared a cov:Clause ;
+    cov:parentClause xmlns:Clause-5 ;
+    cov:clauseNumber "nsc-NSDeclared" ; cov:clauseTitle "Prefix Declared"@en ;
+    cov:isNormative true ; cov:owningPhase "P5" ; cov:isLeaf true .
+
+xmlns:Clause-nsc-NoPrefixUndecl a cov:Clause ;
+    cov:parentClause xmlns:Clause-5 ;
+    cov:clauseNumber "nsc-NoPrefixUndecl" ; cov:clauseTitle "No Prefix Undeclaring"@en ;
+    cov:isNormative true ; cov:owningPhase "P5" ; cov:isLeaf true .
+
+xmlns:Clause-6_1 a cov:Clause ;
+    cov:parentClause xmlns:Clause-6 ;
+    cov:clauseNumber "6.1" ; cov:clauseTitle "Namespace Scoping"@en ;
+    cov:isNormative true ; cov:owningPhase "P6" ; cov:isLeaf true .
+
+xmlns:Clause-6_2 a cov:Clause ;
+    cov:parentClause xmlns:Clause-6 ;
+    cov:clauseNumber "6.2" ; cov:clauseTitle "Namespace Defaulting"@en ;
+    cov:isNormative true ; cov:owningPhase "P6" ; cov:isLeaf true .
+
+xmlns:Clause-6_3 a cov:Clause ;
+    cov:parentClause xmlns:Clause-6 ;
+    cov:clauseNumber "6.3" ; cov:clauseTitle "Uniqueness of Attributes"@en ;
+    cov:isNormative true ; cov:owningPhase "P6" ; cov:isLeaf true .
+
+xmlns:Clause-nsc-AttrsUnique a cov:Clause ;
+    cov:parentClause xmlns:Clause-6 ;
+    cov:clauseNumber "nsc-AttrsUnique" ; cov:clauseTitle "Attributes Unique"@en ;
+    cov:isNormative true ; cov:owningPhase "P6" ; cov:isLeaf true .
+
+xmlns:Clause-7 a cov:Clause ;
+    cov:parentClause xmlns:Clause-1 ;
+    cov:clauseNumber "7" ; cov:clauseTitle "Conformance of Documents"@en ;
+    cov:isNormative true ; cov:owningPhase "P7" ; cov:isLeaf true .
+
+xmlns:Clause-8 a cov:Clause ;
+    cov:parentClause xmlns:Clause-1 ;
+    cov:clauseNumber "8" ; cov:clauseTitle "Conformance of Processors"@en ;
+    cov:isNormative true ; cov:owningPhase "P7" ; cov:isLeaf true .
+
+xmlns:Clause-A a cov:Clause ;
+    cov:clauseNumber "A" ; cov:clauseTitle "Normative References"@en ;
+    cov:isNormative true ; cov:owningPhase "P7" ; cov:isLeaf true .
+
+xmlns:Clause-ERRATA a cov:Clause ;
+    cov:clauseNumber "ERRATA" ; cov:clauseTitle "Errata"@en ;
+    cov:isNormative true ; cov:owningPhase "P7" ; cov:isLeaf true .
+
+xmlns:Clause-B a cov:Clause ;
+    cov:clauseNumber "B" ; cov:clauseTitle "Other references"@en ;
+    cov:isNormative false ; cov:owningPhase "P8" ; cov:isLeaf true .
+
+xmlns:Clause-C a cov:Clause ;
+    cov:clauseNumber "C" ; cov:clauseTitle "The Internal Structure of XML Namespaces"@en ;
+    cov:isNormative false ; cov:owningPhase "P8" ; cov:isLeaf true .
+
+xmlns:Clause-D a cov:Clause ;
+    cov:clauseNumber "D" ; cov:clauseTitle "Changes since version 1.0"@en ;
+    cov:isNormative false ; cov:owningPhase "P8" ; cov:isLeaf true .
+
+xmlns:Clause-E a cov:Clause ;
+    cov:clauseNumber "E" ; cov:clauseTitle "Acknowledgements"@en ;
+    cov:isNormative false ; cov:owningPhase "P8" ; cov:isLeaf true .
+
+xmlns:Clause-F a cov:Clause ;
+    cov:clauseNumber "F" ; cov:clauseTitle "Orphaned Productions"@en ;
+    cov:isNormative false ; cov:owningPhase "P8" ; cov:isLeaf true .
+
+xmlns:Clause-NT-5 a cov:Clause ;
+    cov:parentClause xmlns:Clause-F ;
+    cov:clauseNumber "NT-5" ; cov:clauseTitle "NCNameChar"@en ;
+    cov:isNormative false ; cov:owningPhase "P8" ; cov:isLeaf true .
+
+xmlns:Clause-NT-6 a cov:Clause ;
+    cov:parentClause xmlns:Clause-F ;
+    cov:clauseNumber "NT-6" ; cov:clauseTitle "NCNameStartChar"@en ;
+    cov:isNormative false ; cov:owningPhase "P8" ; cov:isLeaf true .

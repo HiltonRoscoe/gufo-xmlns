@@ -1,0 +1,53 @@
+@prefix xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix xml1:  <https://hiltonroscoe.com/ns/gufo/xml#> .
+@prefix gufo:  <http://purl.org/nemo/gufo#> .
+@prefix owl:   <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:  <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct:   <http://purl.org/dc/terms/> .
+@prefix dc:    <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xmlns#appendices> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xmlns#conformance> ,
+                <http://purl.org/nemo/gufo#> ;
+    dc:title "gUFO-XMLNS appendices"@en ;
+    dct:created "2026-11-19"^^xsd:date ;
+    rdfs:comment """
+        Phase 8. Appendices B through F. The historical errata lists and the
+        relative-URI ballot are citations in the appendix A-box. They do not
+        amend this edition. The internal-structure appendix was deleted. The
+        changes note records alignment with every XML 1.0 edition, including
+        the fifth. The acknowledgements name contributors and state no
+        construct. The two orphaned productions are not normative.
+        No module imports the SGML ontology. The element id of the
+        acknowledgements is not an SGML clause.
+    """@en .
+
+xmlns:DeletedInternalStructure a gufo:AbstractIndividual ;
+    rdfs:label "Deleted internal structure"@en ;
+    skos:definition "The appendix on the internal structure of namespaces. The third edition says that appendix has been deleted, so it contributes no classes."@en ;
+    cov:clauseNumber "C" .
+
+xmlns:EditionInteroperabilityNote a gufo:AbstractIndividual ;
+    rdfs:seeAlso xml1:XML10FifthEdition ;
+    rdfs:label "Edition interoperability"@en ;
+    skos:definition "The non-normative note that the grammar was adjusted to work with every edition of XML 1.0, including the fifth. That is why the imported name production is the fifth-edition one."@en ;
+    cov:clauseNumber "D" .
+
+xmlns:GS_NCNameChar a xmlns:OrphanedProduction ;
+    xmlns:normative false ;
+    xmlns:narrows xml1:GS_NameChar ;
+    rdfs:label "NCNameChar"@en ;
+    skos:definition "An orphaned production kept so that an undated cross-reference still resolves. It is not the normative definition of an NCName."@en ;
+    xmlns:tokenName "NCNameChar" ;
+    cov:clauseNumber "NT-5" .
+
+xmlns:GS_NCNameStartChar a xmlns:OrphanedProduction ;
+    xmlns:normative false ;
+    xmlns:narrows xml1:GS_NameStartChar ;
+    rdfs:label "NCNameStartChar"@en ;
+    skos:definition "An orphaned production for the first character of an NCName. The normative NCName production is Name minus colon."@en ;
+    xmlns:tokenName "NCNameStartChar" ;
+    cov:clauseNumber "NT-6" .

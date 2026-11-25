@@ -1,0 +1,101 @@
+@prefix xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc:   <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xmlns#coverage> a owl:Ontology ;
+    dc:title "gUFO-XMLNS clause coverage"@en ;
+    rdfs:comment "One registry entry per manifest leaf. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology. Definitions are not copied from the recommendation."@en .
+
+xmlns:Coverage-1_0 a cov:ClauseCoverage ;
+    cov:clauseNumber "1.0" ; cov:status "encoded" ; cov:addressedBy xmlns:NamespaceMechanism .
+xmlns:Coverage-1_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "1.1" ; cov:status "encoded" ; cov:addressedBy xmlns:NamespaceConstraint .
+xmlns:Coverage-2_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.1" ; cov:status "encoded" ; cov:addressedBy xmlns:ExpandedName .
+xmlns:Coverage-2_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.2" ; cov:status "encoded" ; cov:addressedBy xmlns:NamespaceName .
+xmlns:Coverage-2_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.3" ; cov:status "shacl-encoded" ; cov:shaclValidatedBy xmlns:NamespaceNameIdentity .
+xmlns:Coverage-3 a cov:ClauseCoverage ;
+    cov:clauseNumber "3" ; cov:status "encoded" ; cov:addressedBy xmlns:NamespaceDeclaration .
+xmlns:Coverage-NT-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-1" ; cov:status "encoded" ; cov:addressedBy xmlns:GS_NSAttName .
+xmlns:Coverage-NT-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-2" ; cov:status "encoded" ; cov:addressedBy xmlns:GS_PrefixedAttName .
+xmlns:Coverage-NT-3 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-3" ; cov:status "encoded" ; cov:addressedBy xmlns:GS_DefaultAttName .
+xmlns:Coverage-NT-4 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-4" ; cov:status "encoded" ; cov:addressedBy xmlns:NCName .
+xmlns:Coverage-xmlReserved a cov:ClauseCoverage ;
+    cov:clauseNumber "xmlReserved" ; cov:status "encoded" ; cov:addressedBy xmlns:ReservedPrefixConstraint .
+xmlns:Coverage-4 a cov:ClauseCoverage ;
+    cov:clauseNumber "4" ; cov:status "encoded" ; cov:addressedBy xmlns:QName .
+xmlns:Coverage-NT-7 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-7" ; cov:status "encoded" ; cov:addressedBy xmlns:GS_QName .
+xmlns:Coverage-NT-8 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-8" ; cov:status "encoded" ; cov:addressedBy xmlns:GS_PrefixedName .
+xmlns:Coverage-NT-9 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-9" ; cov:status "encoded" ; cov:addressedBy xmlns:GS_UnprefixedName .
+xmlns:Coverage-NT-10 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-10" ; cov:status "encoded" ; cov:addressedBy xmlns:GS_Prefix .
+xmlns:Coverage-NT-11 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-11" ; cov:status "encoded" ; cov:addressedBy xmlns:GS_LocalPart .
+xmlns:Coverage-5 a cov:ClauseCoverage ;
+    cov:clauseNumber "5" ; cov:status "encoded" ; cov:addressedBy xmlns:NamespaceWellFormedElement .
+xmlns:Coverage-NT-12 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-12" ; cov:status "encoded" ; cov:addressedBy xmlns:GS_STag .
+xmlns:Coverage-NT-13 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-13" ; cov:status "encoded" ; cov:addressedBy xmlns:GS_ETag .
+xmlns:Coverage-NT-14 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-14" ; cov:status "encoded" ; cov:addressedBy xmlns:GS_EmptyElemTag .
+xmlns:Coverage-NT-15 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-15" ; cov:status "encoded" ; cov:addressedBy xmlns:GS_Attribute .
+xmlns:Coverage-NT-16 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-16" ; cov:status "encoded" ; cov:addressedBy xmlns:GS_doctypedecl .
+xmlns:Coverage-NT-17 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-17" ; cov:status "encoded" ; cov:addressedBy xmlns:GS_elementdecl .
+xmlns:Coverage-NT-18 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-18" ; cov:status "encoded" ; cov:addressedBy xmlns:GS_cp .
+xmlns:Coverage-NT-19 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-19" ; cov:status "encoded" ; cov:addressedBy xmlns:GS_Mixed .
+xmlns:Coverage-NT-20 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-20" ; cov:status "encoded" ; cov:addressedBy xmlns:GS_AttlistDecl .
+xmlns:Coverage-NT-21 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-21" ; cov:status "encoded" ; cov:addressedBy xmlns:GS_AttDef .
+xmlns:Coverage-nsc-NSDeclared a cov:ClauseCoverage ;
+    cov:clauseNumber "nsc-NSDeclared" ; cov:status "shacl-encoded" ; cov:shaclValidatedBy xmlns:PrefixInScope .
+xmlns:Coverage-nsc-NoPrefixUndecl a cov:ClauseCoverage ;
+    cov:clauseNumber "nsc-NoPrefixUndecl" ; cov:status "encoded" ; cov:addressedBy xmlns:PrefixedNamespaceDeclaration .
+xmlns:Coverage-6_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "6.1" ; cov:status "shacl-encoded" ; cov:shaclValidatedBy xmlns:PrefixInScope .
+xmlns:Coverage-6_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "6.2" ; cov:status "shacl-encoded" ; cov:shaclValidatedBy xmlns:DefaultingShape .
+xmlns:Coverage-6_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "6.3" ; cov:status "shacl-encoded" ; cov:shaclValidatedBy xmlns:AttributesUnique .
+xmlns:Coverage-nsc-AttrsUnique a cov:ClauseCoverage ;
+    cov:clauseNumber "nsc-AttrsUnique" ; cov:status "shacl-encoded" ; cov:shaclValidatedBy xmlns:AttributesUnique .
+xmlns:Coverage-7 a cov:ClauseCoverage ;
+    cov:clauseNumber "7" ; cov:status "encoded" ; cov:addressedBy xmlns:NamespaceWellFormedDocument .
+xmlns:Coverage-8 a cov:ClauseCoverage ;
+    cov:clauseNumber "8" ; cov:status "encoded" ; cov:addressedBy xmlns:NamespaceAwareProcessor .
+xmlns:Coverage-A a cov:ClauseCoverage ;
+    cov:clauseNumber "A" ; cov:status "encoded" ; cov:addressedBy xmlns:NormativeReference .
+xmlns:Coverage-ERRATA a cov:ClauseCoverage ;
+    cov:clauseNumber "ERRATA" ; cov:status "encoded" ; cov:addressedBy xmlns:ThirdEditionErrataList .
+xmlns:Coverage-B a cov:ClauseCoverage ;
+    cov:clauseNumber "B" ; cov:status "encoded" ; cov:addressedBy xmlns:NonNormativeReference .
+xmlns:Coverage-C a cov:ClauseCoverage ;
+    cov:clauseNumber "C" ; cov:status "encoded" ; cov:addressedBy xmlns:DeletedInternalStructure .
+xmlns:Coverage-D a cov:ClauseCoverage ;
+    cov:clauseNumber "D" ; cov:status "encoded" ; cov:addressedBy xmlns:EditionInteroperabilityNote .
+xmlns:Coverage-E a cov:ClauseCoverage ;
+    cov:clauseNumber "E" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Appendix E names contributors. It states no language construct, no production, and no constraint." .
+xmlns:Coverage-F a cov:ClauseCoverage ;
+    cov:clauseNumber "F" ; cov:status "encoded" ; cov:addressedBy xmlns:OrphanedProduction .
+xmlns:Coverage-NT-5 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-5" ; cov:status "encoded" ; cov:addressedBy xmlns:GS_NCNameChar .
+xmlns:Coverage-NT-6 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-6" ; cov:status "encoded" ; cov:addressedBy xmlns:GS_NCNameStartChar .

@@ -1,0 +1,72 @@
+@prefix xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix dc:   <http://purl.org/dc/elements/1.1/> .
+
+# Competency-question catalog for the applying phase. The executable form is
+# the CqSpec list loaded from this file. The local name is the CqSpec id.
+# This file is not part of the reasoned OWL ontology.
+<https://hiltonroscoe.com/ns/gufo/xmlns#applying-cq> a owl:Ontology ;
+    dc:title "gUFO-XMLNS applying competency questions"@en ;
+    dct:created "2026-11-20"^^xsd:date .
+
+xmlns:CompetencyQuestion a owl:Class ;
+    rdfs:label "Competency Question"@en ;
+    rdfs:comment "A competency question for the ontology, with its SPARQL form and expected answer."@en .
+
+xmlns:sparqlQuery a owl:AnnotationProperty ;
+    rdfs:label "SPARQL query"@en ;
+    rdfs:comment "The executable SPARQL form of a competency question."@en .
+
+xmlns:expectedAnswer a owl:AnnotationProperty ;
+    rdfs:label "expected answer"@en ;
+    rdfs:comment "The expected answer to a competency question (a true/false statement for ASK, or an expected row count for SELECT)."@en .
+
+xmlns:book-is-xml-document a xmlns:CompetencyQuestion ;
+    rdfs:label "Is the book document an XML document?"@en ;
+    xmlns:sparqlQuery """
+        PREFIX xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#>
+        PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
+        ASK WHERE { xmlns:bookDoc a xml1:Document }
+    """ ;
+    xmlns:expectedAnswer "True: xmlns:bookDoc is an xml1:Document." .
+
+xmlns:unprefixed-attribute-has-no-namespace a xmlns:CompetencyQuestion ;
+    rdfs:label "Does an unprefixed attribute have no namespace?"@en ;
+    xmlns:sparqlQuery """
+        PREFIX xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#>
+        ASK WHERE { xmlns:unitsQ xmlns:hasNamespaceName xmlns:noNamespaceName }
+    """ ;
+    xmlns:expectedAnswer "True: xmlns:unitsQ has xmlns:noNamespaceName." .
+
+xmlns:unprefixed-attribute-is-not-the-default a xmlns:CompetencyQuestion ;
+    rdfs:label "Does an unprefixed attribute take the default namespace?"@en ;
+    xmlns:sparqlQuery """
+        PREFIX xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#>
+        ASK WHERE { xmlns:unitsQ xmlns:hasNamespaceName xmlns:booksNs }
+    """ ;
+    xmlns:expectedAnswer "False: xmlns:unitsQ does not have the default namespace name." .
+
+xmlns:cleared-default-is-absent a xmlns:CompetencyQuestion ;
+    rdfs:label "Is a cleared default namespace the absent namespace?"@en ;
+    xmlns:sparqlQuery """
+        PREFIX xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#>
+        ASK WHERE {
+            xmlns:noteExpanded xmlns:hasNamespaceName xmlns:noNamespaceName .
+        }
+    """ ;
+    xmlns:expectedAnswer "True: xmlns:noteExpanded has xmlns:noNamespaceName." .
+
+xmlns:unprefixed-attribute-ignores-default a xmlns:CompetencyQuestion ;
+    rdfs:label "Does an unprefixed attribute stay in no namespace rather than the default?"@en ;
+    xmlns:sparqlQuery """
+        PREFIX xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#>
+        ASK WHERE {
+            xmlns:unitsQ xmlns:hasNamespaceName xmlns:noNamespaceName .
+            FILTER NOT EXISTS { xmlns:unitsQ xmlns:hasNamespaceName xmlns:booksNs }
+        }
+    """ ;
+    xmlns:expectedAnswer "True: xmlns:unitsQ has xmlns:noNamespaceName and not the default namespace name." .

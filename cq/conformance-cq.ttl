@@ -1,0 +1,144 @@
+@prefix xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix dc:   <http://purl.org/dc/elements/1.1/> .
+
+# Competency-question catalog for the conformance phase. The executable form
+# is the CqSpec list loaded from this file. The local name is the CqSpec id.
+# This file is not part of the reasoned OWL ontology.
+<https://hiltonroscoe.com/ns/gufo/xmlns#conformance-cq> a owl:Ontology ;
+    dc:title "gUFO-XMLNS conformance competency questions"@en ;
+    dct:created "2026-11-20"^^xsd:date .
+
+xmlns:CompetencyQuestion a owl:Class ;
+    rdfs:label "Competency Question"@en ;
+    rdfs:comment "A competency question for the ontology, with its SPARQL form and expected answer."@en .
+
+xmlns:sparqlQuery a owl:AnnotationProperty ;
+    rdfs:label "SPARQL query"@en ;
+    rdfs:comment "The executable SPARQL form of a competency question."@en .
+
+xmlns:expectedAnswer a owl:AnnotationProperty ;
+    rdfs:label "expected answer"@en ;
+    rdfs:comment "The expected answer to a competency question (a true/false statement for ASK, or an expected row count for SELECT)."@en .
+
+xmlns:book-is-namespace-well-formed a xmlns:CompetencyQuestion ;
+    rdfs:label "Is the book document namespace-well-formed?"@en ;
+    xmlns:sparqlQuery """
+        PREFIX xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#>
+        ASK WHERE { xmlns:bookDoc a xmlns:NamespaceWellFormedDocument }
+    """ ;
+    xmlns:expectedAnswer "True: xmlns:bookDoc is a namespace-well-formed document." .
+
+xmlns:id-is-name-based a xmlns:CompetencyQuestion ;
+    rdfs:label "Is ID a name-based attribute kind?"@en ;
+    xmlns:sparqlQuery """
+        PREFIX xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#>
+        PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
+        ASK WHERE { xml1:kindID a xmlns:NameBasedAttributeKind }
+    """ ;
+    xmlns:expectedAnswer "True: xml1:kindID is a name-based attribute kind." .
+
+xmlns:nmtoken-is-not-name-based a xmlns:CompetencyQuestion ;
+    rdfs:label "Is NMTOKEN a name-based attribute kind?"@en ;
+    xmlns:sparqlQuery """
+        PREFIX xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#>
+        PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
+        ASK WHERE { xml1:kindNMTOKEN a xmlns:NameBasedAttributeKind }
+    """ ;
+    xmlns:expectedAnswer "False: xml1:kindNMTOKEN is not a name-based attribute kind." .
+
+xmlns:enumeration-is-not-name-based a xmlns:CompetencyQuestion ;
+    rdfs:label "Is enumeration a name-based attribute kind?"@en ;
+    xmlns:sparqlQuery """
+        PREFIX xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#>
+        PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
+        ASK WHERE { xml1:kindENUMERATION a xmlns:NameBasedAttributeKind }
+    """ ;
+    xmlns:expectedAnswer "False: xml1:kindENUMERATION is not a name-based attribute kind." .
+
+xmlns:processor-need-not-check-uris a xmlns:CompetencyQuestion ;
+    rdfs:label "Must a namespace-aware processor check URI syntax?"@en ;
+    xmlns:sparqlQuery """
+        PREFIX xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#>
+        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+        ASK WHERE { xmlns:NamespaceAwareProcessor rdfs:subClassOf xmlns:UriSyntaxCheckingProcessor }
+    """ ;
+    xmlns:expectedAnswer "False: a namespace-aware processor is not a URI-syntax-checking processor." .
+
+xmlns:uri-checker-is-a-processor a xmlns:CompetencyQuestion ;
+    rdfs:label "Is a URI-syntax-checking processor a namespace-aware processor?"@en ;
+    xmlns:sparqlQuery """
+        PREFIX xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#>
+        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+        ASK WHERE { xmlns:UriSyntaxCheckingProcessor rdfs:subClassOf xmlns:NamespaceAwareProcessor }
+    """ ;
+    xmlns:expectedAnswer "True: a URI-syntax-checking processor is a namespace-aware processor." .
+
+xmlns:errata-list-is-empty a xmlns:CompetencyQuestion ;
+    rdfs:label "Does the third-edition errata list record no correction?"@en ;
+    xmlns:sparqlQuery """
+        PREFIX xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#>
+        ASK WHERE { xmlns:ThirdEditionErrataList xmlns:correctionCount 0 }
+    """ ;
+    xmlns:expectedAnswer "True: the third-edition errata list has correction count 0." .
+
+xmlns:book-is-both a xmlns:CompetencyQuestion ;
+    rdfs:label "Is the book document both an XML document and namespace-well-formed, with its document entity?"@en ;
+    xmlns:sparqlQuery """
+        PREFIX xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#>
+        PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
+        ASK WHERE {
+            xmlns:bookDoc a xml1:Document .
+            xmlns:bookDoc a xmlns:NamespaceWellFormedDocument .
+            xmlns:bookDoc xml1:hasDocumentEntity xmlns:bookEntity .
+        }
+    """ ;
+    xmlns:expectedAnswer "True: xmlns:bookDoc is an xml1:Document, is namespace-well-formed, and has xmlns:bookEntity." .
+
+xmlns:nmtoken-and-enumeration-are-not-name-tokens a xmlns:CompetencyQuestion ;
+    rdfs:label "Is ID name-based while NMTOKEN and enumeration are not?"@en ;
+    xmlns:sparqlQuery """
+        PREFIX xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#>
+        PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
+        ASK WHERE {
+            xml1:kindID a xmlns:NameBasedAttributeKind .
+            FILTER NOT EXISTS { xml1:kindNMTOKEN a xmlns:NameBasedAttributeKind }
+            FILTER NOT EXISTS { xml1:kindENUMERATION a xmlns:NameBasedAttributeKind }
+        }
+    """ ;
+    xmlns:expectedAnswer "True: xml1:kindID is name-based, and NMTOKEN and enumeration are not." .
+
+xmlns:namespace-validating-processor-stays-subkind a xmlns:CompetencyQuestion ;
+    rdfs:label "Does a namespace-validating processor stay a subkind, and not specialize the validating role?"@en ;
+    xmlns:sparqlQuery """
+        PREFIX xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#>
+        PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+        ASK WHERE {
+            xmlns:NamespaceValidatingProcessor a gufo:SubKind .
+            xmlns:NamespaceAwareProcessor a gufo:SubKind .
+            xmlns:NamespaceValidatingProcessor rdfs:subClassOf xmlns:NamespaceAwareProcessor .
+            FILTER NOT EXISTS { xmlns:NamespaceValidatingProcessor a gufo:Role }
+            FILTER NOT EXISTS { xmlns:NamespaceValidatingProcessor rdfs:subClassOf xml1:ValidatingProcessor }
+        }
+    """ ;
+    xmlns:expectedAnswer "True: the namespace-validating processor stays a subkind and does not specialize the validating role." .
+
+xmlns:uri-check-is-optional a xmlns:CompetencyQuestion ;
+    rdfs:label "Is URI-syntax checking a narrower processor, not a requirement of every namespace-aware processor?"@en ;
+    xmlns:sparqlQuery """
+        PREFIX xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#>
+        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+        ASK WHERE {
+            xmlns:UriSyntaxCheckingProcessor rdfs:subClassOf xmlns:NamespaceAwareProcessor .
+            FILTER NOT EXISTS {
+                xmlns:NamespaceAwareProcessor rdfs:subClassOf xmlns:UriSyntaxCheckingProcessor
+            }
+        }
+    """ ;
+    xmlns:expectedAnswer "True: a URI-syntax-checking processor is a namespace-aware processor, and not the reverse." .

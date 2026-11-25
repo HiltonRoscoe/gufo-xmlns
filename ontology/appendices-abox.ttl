@@ -1,0 +1,41 @@
+@prefix xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl:   <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:  <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct:   <http://purl.org/dc/terms/> .
+@prefix dc:    <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xmlns#appendices-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xmlns#appendices> ;
+    dc:title "gUFO-XMLNS appendix citations"@en ;
+    dct:created "2026-11-19"^^xsd:date ;
+    rdfs:comment """
+        Citations named by appendices B. They are not errata of this edition.
+        The negative probe is the first-edition errata list: it does not
+        amend the third edition.
+    """@en .
+
+xmlns:refErrata10 a xmlns:NonNormativeReference ;
+    rdfs:label "Namespaces 1.0 errata"@en ;
+    skos:definition "The errata list of the first edition. It was input to a later edition. It is not an erratum of the third edition."@en ;
+    cov:clauseNumber "B" .
+
+xmlns:refErrata102 a xmlns:NonNormativeReference ;
+    rdfs:label "Namespaces second-edition errata"@en ;
+    skos:definition "The errata list of the second edition. It was input to the third edition. It does not amend the published third edition."@en ;
+    cov:clauseNumber "B" .
+
+xmlns:refRelativeUriBallot a xmlns:NonNormativeReference ;
+    rdfs:label "Relative URI ballot"@en ;
+    skos:definition "The 2000 plenary ballot that deprecated relative URI references as namespace names. Deprecation is not a prohibition in this edition."@en ;
+    cov:clauseNumber "B" .
+
+xmlns:Namespaces10ThirdEdition xmlns:cites
+    xmlns:refErrata10 , xmlns:refErrata102 , xmlns:refRelativeUriBallot .
+
+[] a owl:NegativePropertyAssertion ;
+    owl:sourceIndividual xmlns:refErrata10 ;
+    owl:assertionProperty xmlns:amends ;
+    owl:targetIndividual xmlns:Namespaces10ThirdEdition .

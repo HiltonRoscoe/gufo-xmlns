@@ -1,0 +1,75 @@
+@prefix xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix xml1:  <https://hiltonroscoe.com/ns/gufo/xml#> .
+@prefix gufo:  <http://purl.org/nemo/gufo#> .
+@prefix owl:   <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:  <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct:   <http://purl.org/dc/terms/> .
+@prefix dc:    <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xmlns#applying> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xmlns#using> ,
+                <http://purl.org/nemo/gufo#> ;
+    dc:title "gUFO-XMLNS applying namespaces"@en ;
+    dct:created "2026-11-19"^^xsd:date ;
+    rdfs:comment """
+        Phase 6. Section 6. Scope, defaulting, and attribute uniqueness.
+        Nearest-ancestor lookup and expanded-name uniqueness are SHACL
+        shapes. OWL fixes the fact that an unprefixed attribute is in no
+        namespace, even when a default namespace is in scope.
+        Reference choices are the ones stated in foundational.ttl.
+    """@en .
+
+xmlns:hasBinding a owl:ObjectProperty ;
+    rdfs:label "has binding"@en ;
+    skos:definition "A namespace declaration or a built-in binding that is in force for an element. The declaration is also an attribute of that element. The built-in xml and xmlns bindings need no declaration."@en ;
+    rdfs:domain xmlns:NamespaceWellFormedElement ;
+    cov:clauseNumber "6.1" .
+
+xmlns:declaredDefault a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "declared default"@en ;
+    skos:definition "The default namespace this element itself declares. The empty string as an attribute value is recorded here as the absent namespace name, not as a namespace name."@en ;
+    rdfs:domain xmlns:NamespaceWellFormedElement ;
+    rdfs:range xmlns:ScopeNamespace ;
+    cov:clauseNumber "6.2" .
+
+xmlns:effectiveDefault a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "effective default"@en ;
+    skos:definition "The default namespace in force for an element: its own declaration if it has one, otherwise its parent's effective default, otherwise the absent namespace name."@en ;
+    rdfs:domain xmlns:NamespaceWellFormedElement ;
+    rdfs:range xmlns:ScopeNamespace ;
+    cov:clauseNumber "6.2" .
+
+xmlns:NamespaceWellFormedElement rdfs:subClassOf [
+    a owl:Restriction ;
+    owl:onProperty xmlns:effectiveDefault ;
+    owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+    owl:onClass xmlns:ScopeNamespace
+] .
+
+xmlns:UnprefixedElementName a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xmlns:UnprefixedName , xmlns:ElementQualifiedName ;
+    rdfs:label "Unprefixed element name"@en ;
+    skos:definition "An element name with no prefix. Its expanded namespace is the effective default of the element."@en ;
+    cov:clauseNumber "6.2" .
+
+xmlns:UnprefixedAttributeName a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xmlns:UnprefixedName , xmlns:AttributeQualifiedName ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty xmlns:hasNamespaceName ;
+        owl:hasValue xmlns:noNamespaceName
+    ] ;
+    rdfs:label "Unprefixed attribute name"@en ;
+    skos:definition "An attribute name with no prefix. Its namespace name has no value. A default namespace does not apply to it."@en ;
+    cov:clauseNumber "6.2" ;
+    rdfs:comment "The hasValue axiom is what a reasoner uses to reject the claim that the in-scope default is this name's namespace."@en .
+
+xmlns:AttributesUniqueConstraint a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xmlns:NamespaceConstraint ;
+    rdfs:label "Attributes unique"@en ;
+    skos:definition "No element has two attributes with the same lexical name or with expanded names that share a local name and identical namespace names. A default namespace does not put an unprefixed attribute into that namespace, so the two can stand together."@en ;
+    cov:clauseNumber "6.3" ;
+    cov:clauseNumber "nsc-AttrsUnique" .

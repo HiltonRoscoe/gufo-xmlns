@@ -1,0 +1,308 @@
+@prefix xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix xml1:  <https://hiltonroscoe.com/ns/gufo/xml#> .
+@prefix gufo:  <http://purl.org/nemo/gufo#> .
+@prefix owl:   <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:  <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct:   <http://purl.org/dc/terms/> .
+@prefix dc:    <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xmlns#declarations> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xmlns#concepts> ,
+                <https://hiltonroscoe.com/ns/gufo/xml#documents> ,
+                <http://purl.org/nemo/gufo#> ;
+    dc:title "gUFO-XMLNS namespace declarations"@en ;
+    dct:created "2026-11-19"^^xsd:date ;
+    rdfs:comment """
+        Phase 3. Section 3 and productions NSAttName, PrefixedAttName,
+        DefaultAttName, and NCName, plus the reserved-prefix constraint.
+        A namespace declaration is a gufo:SubKind of xml1:Attribute:
+        the recommendation says these are reserved attributes and may be
+        defaulted like other XML attributes. NCName is a subclass of
+        xml1:Name. A name that contains a colon is not an NCName.
+        Reference choices are the ones stated in foundational.ttl.
+    """@en .
+
+xmlns:NCName a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xml1:Name , gufo:AbstractIndividual ;
+    owl:disjointWith xmlns:ColonContainingName ;
+    rdfs:label "NCName"@en ;
+    skos:definition "An XML name that contains no colon."@en ;
+    cov:clauseNumber "NT-4" ;
+    cov:clauseNumber "3" ;
+    xmlns:tokenName "NCName" .
+
+xmlns:ColonContainingName a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xml1:Name , gufo:AbstractIndividual ;
+    rdfs:label "Colon-containing name"@en ;
+    skos:definition "An XML name that contains at least one colon. It is not an NCName."@en ;
+    cov:clauseNumber "NT-4" .
+
+xmlns:Prefix a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xmlns:NCName ;
+    rdfs:label "Prefix"@en ;
+    skos:definition "The NCName that a prefixed name or a prefixed namespace declaration uses as its prefix."@en ;
+    cov:clauseNumber "NT-10" ;
+    cov:clauseNumber "3" ;
+    xmlns:tokenName "Prefix" .
+
+xmlns:prefixXml a xmlns:Prefix , xmlns:NCName ;
+    xmlns:lexicalForm "xml" ;
+    rdfs:label "xml"@en ;
+    skos:definition "The prefix that is bound by definition to the XML namespace name. It may be declared, and it must not be bound to any other namespace name."@en ;
+    cov:clauseNumber "xmlReserved" .
+
+xmlns:prefixXmlns a xmlns:Prefix , xmlns:NCName ;
+    xmlns:lexicalForm "xmlns" ;
+    owl:differentFrom xmlns:prefixXml ;
+    rdfs:label "xmlns"@en ;
+    skos:definition "The prefix used only to declare namespace bindings. It is bound by definition to the xmlns namespace name and it must not be declared."@en ;
+    cov:clauseNumber "xmlReserved" .
+
+xmlns:NamespaceDeclaration a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xml1:Attribute ;
+    rdfs:label "Namespace declaration"@en ;
+    skos:definition "A reserved attribute that binds a prefix, or the default namespace, to a value. It is an XML attribute and may be supplied by default."@en ;
+    cov:clauseNumber "3" ;
+    xmlns:tokenName "NSAttName" ;
+    rdfs:comment "Narrowing of xml1:Attribute. The binding is this attribute, not a second kind of XML attribute that would reject the parent."@en .
+
+xmlns:PrefixedNamespaceDeclaration a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xmlns:NamespaceDeclaration ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty xmlns:declaredPrefix ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass xmlns:Prefix
+    ] ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty xmlns:boundNamespaceName ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass xmlns:NamespaceName
+    ] ;
+    rdfs:label "Prefixed namespace declaration"@en ;
+    skos:definition "A declaration whose name is xmlns followed by a colon and a prefix. The value is a namespace name and must not be empty."@en ;
+    cov:clauseNumber "NT-2" ;
+    cov:clauseNumber "nsc-NoPrefixUndecl" ;
+    xmlns:tokenName "PrefixedAttName" .
+
+xmlns:DefaultNamespaceDeclaration a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xmlns:NamespaceDeclaration ;
+    owl:disjointWith xmlns:PrefixedNamespaceDeclaration ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty xmlns:boundNamespaceName ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass xmlns:DefaultBindingValue
+    ] ;
+    rdfs:label "Default namespace declaration"@en ;
+    skos:definition "A declaration whose name is xmlns. The value is either a namespace name or the empty string. The empty string removes the default namespace."@en ;
+    cov:clauseNumber "NT-3" ;
+    xmlns:tokenName "DefaultAttName" .
+
+xmlns:DefaultBindingValue a owl:Class ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:unionOf ( xmlns:NamespaceName xmlns:EmptyString )
+    ] ;
+    rdfs:label "Default-declaration value"@en ;
+    skos:definition "The value of a default namespace declaration: a namespace name, or the empty string."@en ;
+    cov:clauseNumber "6.2" .
+
+xmlns:declaredPrefix a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "declared prefix"@en ;
+    skos:definition "The prefix a prefixed namespace declaration binds."@en ;
+    rdfs:domain xmlns:PrefixedNamespaceDeclaration ;
+    rdfs:range xmlns:Prefix ;
+    cov:clauseNumber "3" .
+
+xmlns:boundNamespaceName a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "bound namespace name"@en ;
+    skos:definition "The namespace name, or for a default declaration the empty string, written as the value of a declaration or held by a built-in binding."@en ;
+    cov:clauseNumber "3" .
+
+xmlns:boundPrefix a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "bound prefix"@en ;
+    skos:definition "The prefix a binding associates with a namespace name."@en ;
+    rdfs:range xmlns:Prefix ;
+    cov:clauseNumber "3" .
+
+xmlns:PrefixBinding a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "Prefix binding"@en ;
+    skos:definition "An association of one prefix with one namespace name that holds by definition, without a declaration attribute. A declaration attribute is an XML attribute that records a binding; it is not this abstract association."@en ;
+    cov:clauseNumber "3" .
+
+xmlns:BuiltInPrefixBinding a owl:Class ;
+    rdfs:subClassOf xmlns:PrefixBinding ;
+    owl:disjointWith xmlns:NamespaceDeclaration ;
+    rdfs:label "Built-in prefix binding"@en ;
+    skos:definition "A prefix binding that holds by definition and does not require a declaration attribute."@en ;
+    cov:clauseNumber "xmlReserved" .
+
+xmlns:BuiltInXmlBinding a owl:Class ;
+    rdfs:subClassOf xmlns:BuiltInPrefixBinding ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty xmlns:boundPrefix ;
+        owl:hasValue xmlns:prefixXml
+    ] ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty xmlns:boundNamespaceName ;
+        owl:hasValue xmlns:nsXml
+    ] ;
+    rdfs:label "Built-in xml binding"@en ;
+    skos:definition "The binding of the prefix xml to the XML namespace name."@en ;
+    cov:clauseNumber "xmlReserved" .
+
+xmlns:BuiltInXmlnsBinding a owl:Class ;
+    rdfs:subClassOf xmlns:BuiltInPrefixBinding ;
+    owl:disjointWith xmlns:BuiltInXmlBinding ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty xmlns:boundPrefix ;
+        owl:hasValue xmlns:prefixXmlns
+    ] ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty xmlns:boundNamespaceName ;
+        owl:hasValue xmlns:nsXmlns
+    ] ;
+    rdfs:label "Built-in xmlns binding"@en ;
+    skos:definition "The binding of the prefix xmlns to the xmlns namespace name. That prefix is not declared."@en ;
+    cov:clauseNumber "xmlReserved" .
+
+xmlns:builtinXml a xmlns:BuiltInXmlBinding ;
+    rdfs:label "built-in xml binding"@en .
+
+xmlns:builtinXmlns a xmlns:BuiltInXmlnsBinding ;
+    rdfs:label "built-in xmlns binding"@en .
+
+xmlns:ReservedPrefixConstraint a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xmlns:NamespaceConstraint ;
+    rdfs:label "Reserved prefixes and namespace names"@en ;
+    skos:definition "The prefix xml is bound only to the XML namespace name, the prefix xmlns is not declared, neither of those namespace names is the default, and other prefixes are not bound to them. Other prefixes that begin with the letters x-m-l are reserved: users should avoid them, and processors must not treat them as fatal errors."@en ;
+    cov:clauseNumber "xmlReserved" ;
+    xmlns:tokenName "Reserved Prefixes and Namespace Names" .
+
+xmlns:NonFatalReservedPrefixUse a owl:Class , gufo:SituationType ;
+    rdfs:subClassOf gufo:Situation ;
+    owl:disjointWith xml1:FatalError ;
+    rdfs:label "Non-fatal reserved-prefix use"@en ;
+    skos:definition "A use of a prefix that begins with the letters x-m-l, other than the defined prefixes xml and xmlns. A processor must not report that use as a fatal error."@en ;
+    cov:clauseNumber "xmlReserved" .
+
+# A declaration of the prefix xml binds only the XML namespace name.
+[ a owl:Class ;
+  owl:intersectionOf (
+    xmlns:PrefixedNamespaceDeclaration
+    [ a owl:Restriction ;
+      owl:onProperty xmlns:declaredPrefix ;
+      owl:hasValue xmlns:prefixXml ]
+  )
+] rdfs:subClassOf [
+    a owl:Restriction ;
+    owl:onProperty xmlns:boundNamespaceName ;
+    owl:hasValue xmlns:nsXml
+] .
+
+# A prefixed declaration of the XML namespace name uses the prefix xml.
+[ a owl:Class ;
+  owl:intersectionOf (
+    xmlns:PrefixedNamespaceDeclaration
+    [ a owl:Restriction ;
+      owl:onProperty xmlns:boundNamespaceName ;
+      owl:hasValue xmlns:nsXml ]
+  )
+] rdfs:subClassOf [
+    a owl:Restriction ;
+    owl:onProperty xmlns:declaredPrefix ;
+    owl:hasValue xmlns:prefixXml
+] .
+
+# The prefix xmlns is not declared.
+[ a owl:Class ;
+  owl:intersectionOf (
+    xmlns:PrefixedNamespaceDeclaration
+    [ a owl:Restriction ;
+      owl:onProperty xmlns:declaredPrefix ;
+      owl:hasValue xmlns:prefixXmlns ]
+  )
+] rdfs:subClassOf [
+    a owl:Class ;
+    owl:complementOf xmlns:PrefixedNamespaceDeclaration
+] .
+
+# No prefixed declaration binds the xmlns namespace name.
+[ a owl:Class ;
+  owl:intersectionOf (
+    xmlns:PrefixedNamespaceDeclaration
+    [ a owl:Restriction ;
+      owl:onProperty xmlns:boundNamespaceName ;
+      owl:hasValue xmlns:nsXmlns ]
+  )
+] rdfs:subClassOf [
+    a owl:Class ;
+    owl:complementOf xmlns:PrefixedNamespaceDeclaration
+] .
+
+# Neither reserved namespace name is the default namespace.
+[ a owl:Class ;
+  owl:intersectionOf (
+    xmlns:DefaultNamespaceDeclaration
+    [ a owl:Restriction ;
+      owl:onProperty xmlns:boundNamespaceName ;
+      owl:hasValue xmlns:nsXml ]
+  )
+] rdfs:subClassOf [
+    a owl:Class ;
+    owl:complementOf xmlns:DefaultNamespaceDeclaration
+] .
+
+[ a owl:Class ;
+  owl:intersectionOf (
+    xmlns:DefaultNamespaceDeclaration
+    [ a owl:Restriction ;
+      owl:onProperty xmlns:boundNamespaceName ;
+      owl:hasValue xmlns:nsXmlns ]
+  )
+] rdfs:subClassOf [
+    a owl:Class ;
+    owl:complementOf xmlns:DefaultNamespaceDeclaration
+] .
+
+xmlns:GS_NSAttName a xmlns:NormativeProduction ;
+    xmlns:normative true ;
+    rdfs:label "NSAttName"@en ;
+    skos:definition "The name of a namespace-declaration attribute: a prefixed form or the default form."@en ;
+    xmlns:tokenName "NSAttName" ;
+    cov:clauseNumber "NT-1" .
+
+xmlns:GS_PrefixedAttName a xmlns:NormativeProduction ;
+    xmlns:normative true ;
+    rdfs:label "PrefixedAttName"@en ;
+    skos:definition "The attribute name xmlns, a colon, and a prefix."@en ;
+    xmlns:tokenName "PrefixedAttName" ;
+    cov:clauseNumber "NT-2" .
+
+xmlns:GS_DefaultAttName a xmlns:NormativeProduction ;
+    xmlns:normative true ;
+    rdfs:label "DefaultAttName"@en ;
+    skos:definition "The attribute name xmlns."@en ;
+    xmlns:tokenName "DefaultAttName" ;
+    cov:clauseNumber "NT-3" .
+
+xmlns:GS_NCName a xmlns:NormativeProduction ;
+    xmlns:normative true ;
+    xmlns:narrows xml1:GS_Name ;
+    rdfs:label "NCName"@en ;
+    skos:definition "An XML Name with the colon removed from the language."@en ;
+    xmlns:tokenName "NCName" ;
+    cov:clauseNumber "NT-4" .
+
+xmlns:nscReserved a xmlns:ReservedPrefixConstraint ;
+    rdfs:label "reserved prefixes and namespace names"@en .

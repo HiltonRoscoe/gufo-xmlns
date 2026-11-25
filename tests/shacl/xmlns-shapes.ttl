@@ -1,0 +1,250 @@
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#> .
+@prefix xml1:  <https://hiltonroscoe.com/ns/gufo/xml#> .
+
+# Tree, identity, and lexical constraints OWL 2 DL cannot state.
+# Targets are explicit types. Subclass inference is not assumed.
+
+xmlns:NcNameLexical a sh:NodeShape ;
+    sh:targetClass xmlns:NCName ;
+    xmlns:clauseNumber "NT-4" ;
+    sh:property [
+        sh:path xmlns:lexicalForm ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:pattern "^[^:]+$" ;
+        sh:message "An NCName contains no colon." ;
+    ] .
+
+xmlns:QNameLexical a sh:NodeShape ;
+    sh:targetClass xmlns:QName ;
+    xmlns:clauseNumber "NT-7" ;
+    sh:property [
+        sh:path xmlns:lexicalForm ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:pattern "^[^:]+:[^:]+$|^[^:]+$" ;
+        sh:message "A qualified name has one colon or none." ;
+    ] .
+
+xmlns:NamespaceNameNonEmpty a sh:NodeShape ;
+    sh:targetClass xmlns:NamespaceName ;
+    xmlns:clauseNumber "2.2" ;
+    sh:property [
+        sh:path xmlns:lexicalForm ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1 ;
+        sh:message "A namespace name is not the empty string." ;
+    ] .
+
+xmlns:NamespaceNameIdentity a sh:NodeShape ;
+    sh:targetClass xmlns:NamespaceName ;
+    xmlns:clauseNumber "2.3" ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Namespace names with the same characters are identical, and only those." ;
+        sh:prefixes [
+            sh:declare [ sh:prefix "xmlns" ; sh:namespace "https://hiltonroscoe.com/ns/gufo/xmlns#"^^xsd:anyURI ]
+        ] ;
+        sh:select """
+            SELECT $this ?other WHERE {
+                {
+                    $this xmlns:lexicalForm ?a .
+                    ?other a xmlns:NamespaceName ;
+                        xmlns:lexicalForm ?a .
+                    FILTER(STR(?other) > STR($this))
+                    FILTER NOT EXISTS { $this xmlns:identicalTo ?other }
+                    FILTER NOT EXISTS { ?other xmlns:identicalTo $this }
+                }
+                UNION
+                {
+                    $this xmlns:identicalTo ?other .
+                    $this xmlns:lexicalForm ?a .
+                    ?other xmlns:lexicalForm ?b .
+                    FILTER(?a != ?b)
+                }
+            }
+        """ ;
+    ] .
+
+xmlns:PrefixInScope a sh:NodeShape ;
+    sh:targetClass xmlns:NamespaceWellFormedElement ;
+    xmlns:clauseNumber "nsc-NSDeclared" ;
+    xmlns:clauseNumber "6.1" ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "A prefix other than the built-in xml and xmlns prefixes must be bound on this element or an ancestor, and the expanded namespace must be that binding." ;
+        sh:prefixes [
+            sh:declare [ sh:prefix "xmlns" ; sh:namespace "https://hiltonroscoe.com/ns/gufo/xmlns#"^^xsd:anyURI ] ;
+            sh:declare [ sh:prefix "xml1" ; sh:namespace "https://hiltonroscoe.com/ns/gufo/xml#"^^xsd:anyURI ]
+        ] ;
+        sh:select """
+            SELECT $this ?prefix WHERE {
+                {
+                    $this xmlns:hasQualifiedName ?q .
+                    ?q xmlns:usesPrefix ?prefix .
+                    $this xmlns:hasExpandedName ?exp .
+                }
+                UNION
+                {
+                    ?attr xml1:isAttributeOf $this .
+                    ?attr xmlns:hasQualifiedName ?q .
+                    ?q xmlns:usesPrefix ?prefix .
+                    ?attr xmlns:hasExpandedName ?exp .
+                }
+                ?exp xmlns:hasNamespaceName ?ns .
+                FILTER NOT EXISTS {
+                    $this xml1:hasParent* ?anc .
+                    ?anc xmlns:hasBinding ?b .
+                    ?b xmlns:boundPrefix ?prefix .
+                    ?b xmlns:boundNamespaceName ?ns .
+                }
+                FILTER NOT EXISTS {
+                    FILTER(?prefix = xmlns:prefixXml && ?ns = xmlns:nsXml)
+                }
+                FILTER NOT EXISTS {
+                    FILTER(?prefix = xmlns:prefixXmlns && ?ns = xmlns:nsXmlns)
+                }
+            }
+        """ ;
+    ] .
+
+xmlns:DefaultingShape a sh:NodeShape ;
+    sh:targetClass xmlns:NamespaceWellFormedElement ;
+    xmlns:clauseNumber "6.2" ;
+    sh:property [
+        sh:path xmlns:effectiveDefault ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "A namespace-well-formed element has one effective default." ;
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "The effective default is the element's own declaration, else its parent's, else no namespace. An unprefixed element uses that default. An unprefixed attribute does not." ;
+        sh:prefixes [
+            sh:declare [ sh:prefix "xmlns" ; sh:namespace "https://hiltonroscoe.com/ns/gufo/xmlns#"^^xsd:anyURI ] ;
+            sh:declare [ sh:prefix "xml1" ; sh:namespace "https://hiltonroscoe.com/ns/gufo/xml#"^^xsd:anyURI ]
+        ] ;
+        sh:select """
+            SELECT $this WHERE {
+                {
+                    $this xmlns:declaredDefault ?declared .
+                    $this xmlns:effectiveDefault ?effective .
+                    FILTER(?declared != ?effective)
+                }
+                UNION
+                {
+                    FILTER NOT EXISTS { $this xmlns:declaredDefault ?declared }
+                    $this xml1:hasParent ?parent .
+                    $this xmlns:effectiveDefault ?effective .
+                    ?parent xmlns:effectiveDefault ?inherited .
+                    FILTER(?effective != ?inherited)
+                }
+                UNION
+                {
+                    FILTER NOT EXISTS { $this xmlns:declaredDefault ?declared }
+                    FILTER NOT EXISTS { $this xml1:hasParent ?parent }
+                    $this xmlns:effectiveDefault ?effective .
+                    FILTER(?effective != xmlns:noNamespaceName)
+                }
+                UNION
+                {
+                    $this xmlns:hasQualifiedName ?q .
+                    ?q a xmlns:UnprefixedElementName .
+                    $this xmlns:hasExpandedName ?exp .
+                    ?exp xmlns:hasNamespaceName ?ns .
+                    $this xmlns:effectiveDefault ?effective .
+                    FILTER(?ns != ?effective)
+                }
+                UNION
+                {
+                    ?attr xml1:isAttributeOf $this .
+                    ?attr xmlns:hasQualifiedName ?q .
+                    ?q a xmlns:UnprefixedAttributeName .
+                    ?q xmlns:hasNamespaceName ?ns .
+                    FILTER(?ns != xmlns:noNamespaceName)
+                }
+            }
+        """ ;
+    ] .
+
+xmlns:AttributesUnique a sh:NodeShape ;
+    sh:targetClass xmlns:NamespaceWellFormedElement ;
+    xmlns:clauseNumber "6.3" ;
+    xmlns:clauseNumber "nsc-AttrsUnique" ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Two attributes of one element must not share a lexical name or an expanded name." ;
+        sh:prefixes [
+            sh:declare [ sh:prefix "xmlns" ; sh:namespace "https://hiltonroscoe.com/ns/gufo/xmlns#"^^xsd:anyURI ] ;
+            sh:declare [ sh:prefix "xml1" ; sh:namespace "https://hiltonroscoe.com/ns/gufo/xml#"^^xsd:anyURI ]
+        ] ;
+        sh:select """
+            SELECT $this ?a1 ?a2 WHERE {
+                ?a1 xml1:isAttributeOf $this .
+                ?a2 xml1:isAttributeOf $this .
+                FILTER(STR(?a1) < STR(?a2))
+                {
+                    ?a1 xmlns:attributeLexicalName ?lex .
+                    ?a2 xmlns:attributeLexicalName ?lex .
+                }
+                UNION
+                {
+                    ?a1 xmlns:hasExpandedName ?e1 .
+                    ?a2 xmlns:hasExpandedName ?e2 .
+                    FILTER(?e1 = ?e2)
+                }
+                UNION
+                {
+                    ?a1 xmlns:hasExpandedName ?e1 .
+                    ?a2 xmlns:hasExpandedName ?e2 .
+                    ?e1 xmlns:hasLocalName ?local .
+                    ?e2 xmlns:hasLocalName ?local .
+                    ?e1 xmlns:hasNamespaceName ?n1 .
+                    ?e2 xmlns:hasNamespaceName ?n2 .
+                    FILTER(?n1 = ?n2 || EXISTS { ?n1 xmlns:identicalTo ?n2 })
+                }
+            }
+        """ ;
+    ] .
+
+xmlns:EntityNameIsNcName a sh:NodeShape ;
+    sh:targetClass xmlns:NamespaceWellFormedEntity ;
+    xmlns:clauseNumber "7" ;
+    sh:property [
+        sh:path xml1:hasEntityName ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:pattern "^[^:]+$" ;
+        sh:message "An entity name in a namespace-well-formed document contains no colon." ;
+    ] .
+
+xmlns:PiTargetIsNcName a sh:NodeShape ;
+    sh:targetClass xmlns:NamespacePiTarget ;
+    xmlns:clauseNumber "7" ;
+    sh:property [
+        sh:path xmlns:lexicalForm ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:pattern "^[^:]+$" ;
+        sh:message "A processing-instruction target in a namespace-well-formed document contains no colon." ;
+    ] .
+
+xmlns:NotationNameIsNcName a sh:NodeShape ;
+    sh:targetClass xmlns:NamespaceNotation ;
+    xmlns:clauseNumber "7" ;
+    sh:property [
+        sh:path xmlns:lexicalForm ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:pattern "^[^:]+$" ;
+        sh:message "A notation name in a namespace-well-formed document contains no colon." ;
+    ] .

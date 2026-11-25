@@ -1,0 +1,39 @@
+@prefix xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#> .
+@prefix xml1:  <https://hiltonroscoe.com/ns/gufo/xml#> .
+@prefix gufo:  <http://purl.org/nemo/gufo#> .
+@prefix owl:   <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct:   <http://purl.org/dc/terms/> .
+@prefix dc:    <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xmlns#foundational-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xmlns#> ;
+    dc:title "gUFO-XMLNS foundational example"@en ;
+    dct:created "2026-11-19"^^xsd:date ;
+    rdfs:comment """
+        An XML document that is not namespace-well-formed, and one namespace
+        constraint. Both punning facets of the document type and the element
+        type are asserted. The negative probe is this document: importing
+        XML does not make every XML document namespace-well-formed.
+    """@en .
+
+xmlns:plainDocType a owl:Class , xml1:DocumentType , gufo:SubKind ;
+    rdfs:subClassOf xml1:Document ;
+    rdfs:label "plain document type"@en .
+
+xmlns:plainElType a owl:Class , xml1:ElementType , gufo:SubKind ;
+    rdfs:subClassOf xml1:Element ;
+    rdfs:label "plain element type"@en .
+
+xmlns:plainDoc a xmlns:plainDocType ;
+    xml1:hasDocumentType xmlns:plainDocType ;
+    xml1:hasDocumentElement xmlns:plainEl ;
+    rdfs:label "XML document outside this recommendation"@en .
+
+xmlns:plainEl a xmlns:plainElType , xml1:Element , xml1:RootElement ;
+    xml1:hasElementType xmlns:plainElType ;
+    rdfs:label "root element of the plain document"@en .
+
+xmlns:sampleNsc a xmlns:NamespaceConstraint ;
+    rdfs:label "sample namespace constraint"@en .

@@ -1,0 +1,73 @@
+@prefix xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix dc:   <http://purl.org/dc/elements/1.1/> .
+
+# Competency-question catalog for the names phase. The executable form is
+# the CqSpec list loaded from this file. The local name is the CqSpec id.
+# This file is not part of the reasoned OWL ontology.
+<https://hiltonroscoe.com/ns/gufo/xmlns#names-cq> a owl:Ontology ;
+    dc:title "gUFO-XMLNS names competency questions"@en ;
+    dct:created "2026-11-20"^^xsd:date .
+
+xmlns:CompetencyQuestion a owl:Class ;
+    rdfs:label "Competency Question"@en ;
+    rdfs:comment "A competency question for the ontology, with its SPARQL form and expected answer."@en .
+
+xmlns:sparqlQuery a owl:AnnotationProperty ;
+    rdfs:label "SPARQL query"@en ;
+    rdfs:comment "The executable SPARQL form of a competency question."@en .
+
+xmlns:expectedAnswer a owl:AnnotationProperty ;
+    rdfs:label "expected answer"@en ;
+    rdfs:comment "The expected answer to a competency question (a true/false statement for ASK, or an expected row count for SELECT)."@en .
+
+xmlns:prefixed-name-is-xml-name a xmlns:CompetencyQuestion ;
+    rdfs:label "Is a prefixed name an XML name?"@en ;
+    xmlns:sparqlQuery """
+        PREFIX xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#>
+        PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
+        ASK WHERE { xmlns:ediQ a xml1:Name }
+    """ ;
+    xmlns:expectedAnswer "True: xmlns:ediQ is an xml1:Name." .
+
+xmlns:two-colons-are-not-qname a xmlns:CompetencyQuestion ;
+    rdfs:label "Is a name with two colons a qualified name?"@en ;
+    xmlns:sparqlQuery """
+        PREFIX xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#>
+        ASK WHERE { xmlns:twoColon a xmlns:QName }
+    """ ;
+    xmlns:expectedAnswer "False: xmlns:twoColon is not a qualified name." .
+
+xmlns:two-colons-are-not-ncname a xmlns:CompetencyQuestion ;
+    rdfs:label "Is a name with two colons an NCName?"@en ;
+    xmlns:sparqlQuery """
+        PREFIX xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#>
+        ASK WHERE { xmlns:twoColon a xmlns:NCName }
+    """ ;
+    xmlns:expectedAnswer "False: xmlns:twoColon is not an NCName." .
+
+xmlns:two-colons-remain-xml-name a xmlns:CompetencyQuestion ;
+    rdfs:label "Does a name with two colons remain an XML name?"@en ;
+    xmlns:sparqlQuery """
+        PREFIX xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#>
+        PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
+        ASK WHERE { xmlns:twoColon a xml1:Name }
+    """ ;
+    xmlns:expectedAnswer "True: xmlns:twoColon is an xml1:Name." .
+
+xmlns:two-colons-stay-xml-names a xmlns:CompetencyQuestion ;
+    rdfs:label "Does a name with two colons stay an XML name and neither a qualified name nor an NCName?"@en ;
+    xmlns:sparqlQuery """
+        PREFIX xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#>
+        PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
+        ASK WHERE {
+            xmlns:twoColon a xml1:Name .
+            FILTER NOT EXISTS { xmlns:twoColon a xmlns:QName }
+            FILTER NOT EXISTS { xmlns:twoColon a xmlns:NCName }
+        }
+    """ ;
+    xmlns:expectedAnswer "True: xmlns:twoColon is an xml1:Name and is neither a qualified name nor an NCName." .

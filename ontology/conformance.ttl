@@ -1,0 +1,136 @@
+@prefix xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix xml1:  <https://hiltonroscoe.com/ns/gufo/xml#> .
+@prefix gufo:  <http://purl.org/nemo/gufo#> .
+@prefix owl:   <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:  <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct:   <http://purl.org/dc/terms/> .
+@prefix dc:    <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xmlns#conformance> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xmlns#applying> ,
+                <https://hiltonroscoe.com/ns/gufo/xml#conformance> ,
+                <http://purl.org/nemo/gufo#> ;
+    dc:title "gUFO-XMLNS conformance"@en ;
+    dct:created "2026-11-19"^^xsd:date ;
+    rdfs:comment """
+        Phase 7. Sections 7 and 8, appendix A, and the errata list.
+        A namespace-well-formed document is an XML-well-formed document.
+        A namespace constraint is not an XML well-formedness constraint, and
+        a reserved-prefix use is not a fatal error. The processor is not
+        required to check that a namespace name matches URI syntax.
+        The XML citation points at the Fifth Edition ontology because
+        appendix D aligns the grammar with that edition. The recommendation
+        itself cites XML 1.0 without naming an edition.
+        Reference choices are the ones stated in foundational.ttl.
+    """@en .
+
+xmlns:NamespaceWellFormedDocument a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xml1:Document ;
+    rdfs:label "Namespace-well-formed document"@en ;
+    skos:definition "An XML 1.0 well-formed document whose element and attribute names are qualified names, whose other Name tokens are NCNames, and which satisfies the namespace constraints."@en ;
+    cov:clauseNumber "7" ;
+    rdfs:comment "Narrowing of xml1:Document. An XML document is not thereby namespace-well-formed."@en .
+
+xmlns:NamespaceValidDocument a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xmlns:NamespaceWellFormedDocument ;
+    rdfs:label "Namespace-valid document"@en ;
+    skos:definition "A namespace-well-formed document that is also XML-valid, and in which every Name token other than an element or attribute name matches NCName."@en ;
+    cov:clauseNumber "7" .
+
+xmlns:NamespaceWellFormedEntity a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xml1:GeneralEntity ;
+    rdfs:label "Namespace-well-formed entity"@en ;
+    skos:definition "A general entity of a namespace-well-formed document. Its name is an NCName, so the name contains no colon."@en ;
+    cov:clauseNumber "7" ;
+    rdfs:comment "The colon check targets this class only. It does not retarget every XML general entity."@en .
+
+xmlns:NamespacePiTarget a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xml1:PITarget , gufo:AbstractIndividual ;
+    rdfs:label "Namespace PI target"@en ;
+    skos:definition "A processing-instruction target in a namespace-well-formed document. It is an NCName. The XML ban on the target spelled xml still holds."@en ;
+    cov:clauseNumber "7" .
+
+xmlns:NamespaceNotation a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xml1:Notation , gufo:AbstractIndividual ;
+    rdfs:label "Namespace notation"@en ;
+    skos:definition "A notation whose name, in a namespace-well-formed document, is an NCName."@en ;
+    cov:clauseNumber "7" .
+
+xmlns:NameBasedAttributeKind a owl:Class ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf (
+            xml1:kindID xml1:kindIDREF xml1:kindIDREFS
+            xml1:kindENTITY xml1:kindENTITIES xml1:kindNOTATION
+        )
+    ] ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "Name-based attribute kind"@en ;
+    skos:definition "The declared attribute kinds whose values are Name tokens and therefore contain no colon in a namespace-valid document. NMTOKEN and enumeration are not in this set."@en ;
+    cov:clauseNumber "7" .
+
+xmlns:NamespaceWellFormednessViolation a owl:Class , gufo:SituationType ;
+    rdfs:subClassOf gufo:Situation ;
+    owl:disjointWith xml1:FatalError ;
+    rdfs:label "Namespace-well-formedness violation"@en ;
+    skos:definition "A failure of a namespace constraint or of the qualified-name grammar. A conforming processor reports it. The recommendation does not say the processor must stop."@en ;
+    cov:clauseNumber "8" ;
+    rdfs:comment "Different identity from xml1:FatalError. Stopping is the XML fatal-error axiom, and this recommendation does not state it."@en .
+
+xmlns:NamespaceAwareProcessor a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xml1:XMLProcessor ;
+    rdfs:label "Namespace-aware processor"@en ;
+    skos:definition "An XML processor that reports violations of namespace well-formedness. It is not required to check that namespace names are URI references."@en ;
+    cov:clauseNumber "8" ;
+    rdfs:comment "Narrowing of xml1:XMLProcessor. Not a subclass of the optional URI-syntax checker."@en .
+
+xmlns:UriSyntaxCheckingProcessor a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xmlns:NamespaceAwareProcessor ;
+    rdfs:label "URI-syntax-checking processor"@en ;
+    skos:definition "A namespace-aware processor that also checks namespace names against URI syntax. That check is permitted and not required."@en ;
+    cov:clauseNumber "8" .
+
+xmlns:NamespaceValidatingProcessor a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xmlns:NamespaceAwareProcessor ;
+    rdfs:label "Namespace-validating processor"@en ;
+    skos:definition "A validating XML processor that reports namespace-validity violations as well as namespace-well-formedness violations."@en ;
+    cov:clauseNumber "8" ;
+    rdfs:comment "Stays a SubKind of the namespace-aware processor. It does not specialize xml1:ValidatingProcessor, which is a role, because a rigid type cannot specialize a role."@en .
+
+xmlns:refXml10 a xmlns:NormativeReference ;
+    rdfs:seeAlso xml1:XML10FifthEdition ;
+    rdfs:label "XML 1.0"@en ;
+    skos:definition "The XML 1.0 recommendation cited, undated, by this recommendation. This ontology uses the Fifth Edition ontology because the grammar is aligned with that edition."@en ;
+    cov:clauseNumber "A" .
+
+xmlns:refRfc2119 a xmlns:NormativeReference ;
+    rdfs:label "RFC 2119"@en ;
+    skos:definition "The keyword specification whose emphasized MUST, MUST NOT, REQUIRED, SHOULD, SHOULD NOT, and MAY are the requirement words of this recommendation."@en ;
+    cov:clauseNumber "A" .
+
+xmlns:refRfc3986 a xmlns:NormativeReference ;
+    rdfs:label "RFC 3986"@en ;
+    skos:definition "The URI specification. Namespace names are URI references in that sense. A processor is not required to check the syntax."@en ;
+    cov:clauseNumber "A" .
+
+xmlns:refRfc2141 a xmlns:NormativeReference ;
+    rdfs:label "RFC 2141"@en ;
+    skos:definition "The URN syntax cited among the normative references. A URN is one form a namespace name may take."@en ;
+    cov:clauseNumber "A" .
+
+xmlns:refRfc3629 a xmlns:NormativeReference ;
+    rdfs:label "RFC 3629"@en ;
+    skos:definition "The UTF-8 specification cited among the normative references."@en ;
+    cov:clauseNumber "A" .
+
+xmlns:Namespaces10ThirdEdition xmlns:cites
+    xmlns:refXml10 , xmlns:refRfc2119 , xmlns:refRfc3986 , xmlns:refRfc2141 , xmlns:refRfc3629 .
+
+xmlns:ThirdEditionErrataList a xmlns:ErrataList ;
+    xmlns:correctionCount 0 ;
+    rdfs:label "Namespaces in XML 1.0 Third Edition errata"@en ;
+    skos:definition "The errata list of 3 August 2009. It records no correction, so it amends nothing."@en ;
+    cov:clauseNumber "ERRATA" .

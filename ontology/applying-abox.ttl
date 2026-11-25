@@ -1,0 +1,212 @@
+@prefix xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#> .
+@prefix xml1:  <https://hiltonroscoe.com/ns/gufo/xml#> .
+@prefix gufo:  <http://purl.org/nemo/gufo#> .
+@prefix owl:   <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct:   <http://purl.org/dc/terms/> .
+@prefix dc:    <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xmlns#applying-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xmlns#applying> ;
+    dc:title "gUFO-XMLNS book example"@en ;
+    dct:created "2026-11-19"^^xsd:date ;
+    rdfs:comment """
+        A small original document. The root declares a default namespace and
+        one prefix. An unprefixed child uses that default. A prefixed child
+        uses the prefix. An unprefixed attribute stays in no namespace.
+        xml:lang uses the built-in xml binding and is not declared.
+        A further child clears the default with an empty declaration.
+        The document entity is added when the conformance module is loaded,
+        because only that import brings the XML physical axiom.
+    """@en .
+
+xmlns:isbnNs a xmlns:NamespaceName ;
+    xmlns:lexicalForm "http://example.test/isbn" ;
+    owl:differentFrom xmlns:booksNs , xmlns:noNamespaceName , xmlns:nsXml , xmlns:nsXmlns ;
+    rdfs:label "isbn namespace name"@en .
+
+xmlns:prefixIsbn a xmlns:Prefix , xmlns:NCName ;
+    xmlns:lexicalForm "isbn" ;
+    owl:differentFrom xmlns:prefixXml , xmlns:prefixXmlns , xmlns:prefixEdi ;
+    rdfs:label "isbn"@en .
+
+xmlns:bookLocal a xmlns:LocalPart , xmlns:NCName , xmlns:LocalName ;
+    xmlns:lexicalForm "book" ;
+    rdfs:label "local part book"@en .
+
+xmlns:numberLocal a xmlns:LocalPart , xmlns:NCName , xmlns:LocalName ;
+    xmlns:lexicalForm "number" ;
+    rdfs:label "local part number"@en .
+
+xmlns:noteLocal a xmlns:LocalPart , xmlns:NCName , xmlns:LocalName ;
+    xmlns:lexicalForm "note" ;
+    rdfs:label "local part note"@en .
+
+xmlns:unitsLocal a xmlns:LocalPart , xmlns:NCName , xmlns:LocalName ;
+    xmlns:lexicalForm "units" ;
+    rdfs:label "local part units"@en .
+
+xmlns:langLocal a xmlns:LocalPart , xmlns:NCName , xmlns:LocalName ;
+    xmlns:lexicalForm "lang" ;
+    rdfs:label "local part lang"@en .
+
+xmlns:titleLocal a xmlns:LocalPart , xmlns:NCName .
+
+xmlns:bookQ a xmlns:UnprefixedElementName , xmlns:UnprefixedName , xmlns:ElementQualifiedName ,
+        xmlns:QName , xmlns:NCName ;
+    xmlns:lexicalForm "book" ;
+    xmlns:hasLocalPart xmlns:bookLocal ;
+    rdfs:label "element name book"@en .
+
+xmlns:titleQ a xmlns:UnprefixedElementName , xmlns:UnprefixedName , xmlns:ElementQualifiedName ,
+        xmlns:QName , xmlns:NCName ;
+    xmlns:lexicalForm "title" ;
+    xmlns:hasLocalPart xmlns:titleLocal ;
+    rdfs:label "element name title"@en .
+
+xmlns:numberQ a xmlns:ElementQualifiedName , xmlns:PrefixedName , xmlns:QName ;
+    xmlns:lexicalForm "isbn:number" ;
+    xmlns:usesPrefix xmlns:prefixIsbn ;
+    xmlns:hasLocalPart xmlns:numberLocal ;
+    rdfs:label "element name isbn:number"@en .
+
+xmlns:noteQ a xmlns:UnprefixedElementName , xmlns:UnprefixedName , xmlns:ElementQualifiedName ,
+        xmlns:QName , xmlns:NCName ;
+    xmlns:lexicalForm "note" ;
+    xmlns:hasLocalPart xmlns:noteLocal ;
+    rdfs:label "element name note"@en .
+
+xmlns:unitsQ a xmlns:UnprefixedAttributeName , xmlns:UnprefixedName , xmlns:AttributeQualifiedName ,
+        xmlns:QName , xmlns:NCName ;
+    xmlns:lexicalForm "units" ;
+    xmlns:hasLocalPart xmlns:unitsLocal ;
+    xmlns:hasNamespaceName xmlns:noNamespaceName ;
+    rdfs:label "attribute name units"@en .
+
+xmlns:xmlLangQ a xmlns:AttributeQualifiedName , xmlns:PrefixedName , xmlns:QName ;
+    xmlns:lexicalForm "xml:lang" ;
+    xmlns:usesPrefix xmlns:prefixXml ;
+    xmlns:hasLocalPart xmlns:langLocal ;
+    xmlns:hasNamespaceName xmlns:nsXml ;
+    rdfs:label "attribute name xml:lang"@en .
+
+xmlns:bookExpanded a xmlns:ExpandedName ;
+    xmlns:hasNamespaceName xmlns:booksNs ;
+    xmlns:hasLocalName xmlns:bookLocal ;
+    rdfs:label "expanded name of book"@en .
+
+xmlns:numberExpanded a xmlns:ExpandedName ;
+    xmlns:hasNamespaceName xmlns:isbnNs ;
+    xmlns:hasLocalName xmlns:numberLocal ;
+    rdfs:label "expanded name of number"@en .
+
+xmlns:noteExpanded a xmlns:ExpandedName ;
+    xmlns:hasNamespaceName xmlns:noNamespaceName ;
+    xmlns:hasLocalName xmlns:noteLocal ;
+    rdfs:label "expanded name of note"@en .
+
+xmlns:unitsExpanded a xmlns:ExpandedName ;
+    xmlns:hasNamespaceName xmlns:noNamespaceName ;
+    xmlns:hasLocalName xmlns:unitsLocal ;
+    rdfs:label "expanded name of units"@en .
+
+xmlns:xmlLangExpanded a xmlns:ExpandedName ;
+    xmlns:hasNamespaceName xmlns:nsXml ;
+    xmlns:hasLocalName xmlns:langLocal ;
+    rdfs:label "expanded name of xml:lang"@en .
+
+xmlns:bookDocType a owl:Class , xml1:DocumentType , gufo:SubKind ;
+    rdfs:subClassOf xml1:Document ;
+    rdfs:label "book document type"@en .
+
+xmlns:bookElType a owl:Class , xml1:ElementType , gufo:SubKind ;
+    rdfs:subClassOf xml1:Element ;
+    rdfs:label "book element type"@en .
+
+xmlns:titleElType a owl:Class , xml1:ElementType , gufo:SubKind ;
+    rdfs:subClassOf xml1:Element ;
+    rdfs:label "title element type"@en .
+
+xmlns:numberElType a owl:Class , xml1:ElementType , gufo:SubKind ;
+    rdfs:subClassOf xml1:Element ;
+    rdfs:label "number element type"@en .
+
+xmlns:noteElType a owl:Class , xml1:ElementType , gufo:SubKind ;
+    rdfs:subClassOf xml1:Element ;
+    rdfs:label "note element type"@en .
+
+xmlns:bookDoc a xmlns:bookDocType ;
+    xml1:hasDocumentType xmlns:bookDocType ;
+    xml1:hasDocumentElement xmlns:bookEl ;
+    rdfs:label "book document"@en .
+
+xmlns:bookEl a xmlns:bookElType , xmlns:NamespaceWellFormedElement , xml1:Element , xml1:RootElement ;
+    xml1:hasElementType xmlns:bookElType ;
+    xmlns:hasQualifiedName xmlns:bookQ ;
+    xmlns:hasExpandedName xmlns:bookExpanded ;
+    xmlns:declaredDefault xmlns:booksNs ;
+    xmlns:effectiveDefault xmlns:booksNs ;
+    xmlns:hasBinding xmlns:bookDefaultDecl ;
+    xmlns:hasBinding xmlns:isbnDecl ;
+    rdfs:label "book"@en .
+
+xmlns:bookDefaultDecl a xmlns:DefaultNamespaceDeclaration ;
+    xmlns:boundNamespaceName xmlns:booksNs ;
+    xmlns:attributeLexicalName "xmlns" ;
+    xml1:isAttributeOf xmlns:bookEl ;
+    rdfs:label "default namespace declaration on book"@en .
+
+xmlns:isbnDecl a xmlns:PrefixedNamespaceDeclaration ;
+    xmlns:declaredPrefix xmlns:prefixIsbn ;
+    xmlns:boundPrefix xmlns:prefixIsbn ;
+    xmlns:boundNamespaceName xmlns:isbnNs ;
+    xmlns:attributeLexicalName "xmlns:isbn" ;
+    xml1:isAttributeOf xmlns:bookEl ;
+    rdfs:label "declaration of prefix isbn"@en .
+
+xmlns:xmlLang a xmlns:OrdinaryAttribute , xml1:Attribute ;
+    xmlns:hasQualifiedName xmlns:xmlLangQ ;
+    xmlns:hasExpandedName xmlns:xmlLangExpanded ;
+    xmlns:attributeLexicalName "xml:lang" ;
+    xml1:isAttributeOf xmlns:bookEl ;
+    rdfs:label "xml:lang on book"@en .
+
+xmlns:titleEl a xmlns:titleElType , xmlns:NamespaceWellFormedElement , xml1:Element , xml1:NonRootElement ;
+    xml1:hasElementType xmlns:titleElType ;
+    xml1:hasParent xmlns:bookEl ;
+    xmlns:hasQualifiedName xmlns:titleQ ;
+    xmlns:hasExpandedName xmlns:titleExpanded ;
+    xmlns:effectiveDefault xmlns:booksNs ;
+    rdfs:label "title"@en .
+
+xmlns:unitsAttr a xmlns:OrdinaryAttribute , xml1:Attribute ;
+    xmlns:hasQualifiedName xmlns:unitsQ ;
+    xmlns:hasExpandedName xmlns:unitsExpanded ;
+    xmlns:attributeLexicalName "units" ;
+    xml1:isAttributeOf xmlns:titleEl ;
+    rdfs:label "units"@en .
+
+xmlns:numberEl a xmlns:numberElType , xmlns:NamespaceWellFormedElement , xml1:Element , xml1:NonRootElement ;
+    xml1:hasElementType xmlns:numberElType ;
+    xml1:hasParent xmlns:bookEl ;
+    xmlns:hasQualifiedName xmlns:numberQ ;
+    xmlns:hasExpandedName xmlns:numberExpanded ;
+    xmlns:effectiveDefault xmlns:booksNs ;
+    rdfs:label "isbn number"@en .
+
+xmlns:noteEl a xmlns:noteElType , xmlns:NamespaceWellFormedElement , xml1:Element , xml1:NonRootElement ;
+    xml1:hasElementType xmlns:noteElType ;
+    xml1:hasParent xmlns:bookEl ;
+    xmlns:hasQualifiedName xmlns:noteQ ;
+    xmlns:hasExpandedName xmlns:noteExpanded ;
+    xmlns:declaredDefault xmlns:noNamespaceName ;
+    xmlns:effectiveDefault xmlns:noNamespaceName ;
+    xmlns:hasBinding xmlns:noteEmptyDecl ;
+    rdfs:label "note"@en .
+
+xmlns:noteEmptyDecl a xmlns:DefaultNamespaceDeclaration ;
+    xmlns:boundNamespaceName xmlns:emptyDefaultValue ;
+    xmlns:attributeLexicalName "xmlns" ;
+    xml1:isAttributeOf xmlns:noteEl ;
+    rdfs:label "empty default declaration on note"@en .
