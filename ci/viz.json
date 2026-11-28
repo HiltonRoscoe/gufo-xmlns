@@ -1,0 +1,14 @@
+{
+  "title": "gufo-xmlns",
+  "modules": {
+    "foundational": "foundational.ttl",
+    "appendices": "appendices.ttl",
+    "applying": "applying.ttl",
+    "closure": "closure.ttl",
+    "concepts": "concepts.ttl",
+    "conformance": "conformance.ttl",
+    "declarations": "declarations.ttl",
+    "names": "names.ttl",
+    "using": "using.ttl"
+  }
+}
