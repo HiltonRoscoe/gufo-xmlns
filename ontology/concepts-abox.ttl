@@ -32,6 +32,11 @@ xmlns:booksNsCase a xmlns:NamespaceName ;
     owl:differentFrom xmlns:booksNs ;
     rdfs:label "books spelling that differs by case"@en .
 
+[] a owl:NegativePropertyAssertion ;
+    owl:sourceIndividual xmlns:booksNs ;
+    owl:assertionProperty xmlns:identicalTo ;
+    owl:targetIndividual xmlns:booksNsCase .
+
 xmlns:booksNsEscaped a xmlns:PercentEscapedNamespaceName , xmlns:NamespaceName ;
     xmlns:lexicalForm "http://example.test/a%2Fb" ;
     owl:differentFrom xmlns:booksNsPlain ;

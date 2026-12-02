@@ -44,11 +44,14 @@ xmlns:unprefixed-attribute-has-no-namespace a xmlns:CompetencyQuestion ;
 
 xmlns:unprefixed-attribute-is-not-the-default a xmlns:CompetencyQuestion ;
     rdfs:label "Does an unprefixed attribute take the default namespace?"@en ;
-    xmlns:sparqlQuery """
-        PREFIX xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#>
-        ASK WHERE { xmlns:unitsQ xmlns:hasNamespaceName xmlns:booksNs }
+    xmlns:form "inconsistency" ;
+    xmlns:probe """
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        @prefix xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#> .
+        xmlns:hasNamespaceName a owl:ObjectProperty , owl:FunctionalProperty .
+        xmlns:unitsQ xmlns:hasNamespaceName xmlns:booksNs .
     """ ;
-    xmlns:expectedAnswer "False: xmlns:unitsQ does not have the default namespace name." .
+    xmlns:expectedAnswer "Inconsistent: xmlns:unitsQ does not have the default namespace name." .
 
 xmlns:cleared-default-is-absent a xmlns:CompetencyQuestion ;
     rdfs:label "Is a cleared default namespace the absent namespace?"@en ;

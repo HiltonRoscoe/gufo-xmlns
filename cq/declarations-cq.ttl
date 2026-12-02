@@ -1,4 +1,5 @@
 @prefix xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#> .
+@prefix xml1:  <https://hiltonroscoe.com/ns/gufo/xml#> .
 @prefix owl:  <http://www.w3.org/2002/07/owl#> .
 @prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -36,11 +37,12 @@ xmlns:declaration-is-attribute a xmlns:CompetencyQuestion ;
 
 xmlns:plain-attribute-is-not-declaration a xmlns:CompetencyQuestion ;
     rdfs:label "Is an ordinary attribute a namespace declaration?"@en ;
-    xmlns:sparqlQuery """
-        PREFIX xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#>
-        ASK WHERE { xmlns:plainAttr a xmlns:NamespaceDeclaration }
+    xmlns:form "inconsistency" ;
+    xmlns:probe """
+        @prefix xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#> .
+        xmlns:plainAttr a xmlns:NamespaceDeclaration .
     """ ;
-    xmlns:expectedAnswer "False: xmlns:plainAttr is not a namespace declaration." .
+    xmlns:expectedAnswer "Inconsistent: xmlns:plainAttr is not a namespace declaration." .
 
 xmlns:builtin-xml-binds-xml-namespace a xmlns:CompetencyQuestion ;
     rdfs:label "Does the built-in xml binding bind the xml namespace?"@en ;
@@ -52,10 +54,7 @@ xmlns:builtin-xml-binds-xml-namespace a xmlns:CompetencyQuestion ;
 
 xmlns:reserved-use-is-not-fatal a xmlns:CompetencyQuestion ;
     rdfs:label "Is a non-fatal reserved-prefix use an XML fatal error?"@en ;
-    xmlns:sparqlQuery """
-        PREFIX xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#>
-        PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
-        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-        ASK WHERE { xmlns:NonFatalReservedPrefixUse rdfs:subClassOf xml1:FatalError }
-    """ ;
-    xmlns:expectedAnswer "False: a non-fatal reserved-prefix use is not an XML fatal error." .
+    xmlns:form "disjoint" ;
+    xmlns:left xmlns:NonFatalReservedPrefixUse ;
+    xmlns:right xml1:FatalError ;
+    xmlns:expectedAnswer "Disjoint: a non-fatal reserved-prefix use is disjoint with an XML fatal error." .

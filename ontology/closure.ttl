@@ -1,4 +1,5 @@
 @prefix xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#> .
+@prefix xml1:  <https://hiltonroscoe.com/ns/gufo/xml#> .
 @prefix owl:   <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
@@ -22,3 +23,7 @@
         the examples, the smoke ontology, or the SGML ontology.
         The base IRI stays the foundational module.
     """@en .
+
+# Repeated from the modules. The disjoint check reads this file, not the imports.
+xmlns:NamespaceConstraint owl:disjointWith xml1:WellFormednessConstraint .
+xmlns:ExpandedName owl:disjointWith xml1:ElementType .

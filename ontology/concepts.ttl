@@ -99,6 +99,7 @@ xmlns:LocalName a owl:Class , gufo:AbstractIndividualType ;
     cov:clauseNumber "2.1" .
 
 xmlns:ExpandedName a owl:Class , gufo:AbstractIndividualType ;
+    owl:disjointWith xml1:ElementType ;
     rdfs:subClassOf gufo:AbstractIndividual ;
     rdfs:subClassOf [
         a owl:Restriction ;

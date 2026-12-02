@@ -20,5 +20,6 @@
 
 xmlns:SmokeMarker a owl:Class , gufo:Kind ;
     rdfs:subClassOf gufo:Object ;
+    owl:disjointWith xml1:Document ;
     rdfs:label "Smoke marker"@en ;
     rdfs:comment "Placeholder kind used only to prove the gate. The foundational module is a different ontology. It is not a functional complex, a collection, or a quantity, so no finer gUFO class applies."@en .
