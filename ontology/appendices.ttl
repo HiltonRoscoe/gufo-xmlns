@@ -36,6 +36,9 @@ xmlns:EditionInteroperabilityNote a gufo:AbstractIndividual ;
     skos:definition "The non-normative note that the grammar was adjusted to work with every edition of XML 1.0, including the fifth. That is why the imported name production is the fifth-edition one."@en ;
     cov:clauseNumber "D" .
 
+# Repeated from the foundational module. This file is the ontology under test.
+xmlns:OrphanedProduction owl:disjointWith xmlns:NormativeProduction .
+
 xmlns:GS_NCNameChar a xmlns:OrphanedProduction ;
     xmlns:normative false ;
     xmlns:narrows xml1:GS_NameChar ;

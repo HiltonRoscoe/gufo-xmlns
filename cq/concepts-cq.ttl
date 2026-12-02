@@ -1,4 +1,5 @@
 @prefix xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#> .
+@prefix xml1:  <https://hiltonroscoe.com/ns/gufo/xml#> .
 @prefix owl:  <http://www.w3.org/2002/07/owl#> .
 @prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -35,11 +36,14 @@ xmlns:same-spelling-is-identical a xmlns:CompetencyQuestion ;
 
 xmlns:case-is-not-identical a xmlns:CompetencyQuestion ;
     rdfs:label "Are namespace names that differ only in case identical?"@en ;
-    xmlns:sparqlQuery """
-        PREFIX xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#>
-        ASK WHERE { xmlns:booksNs xmlns:identicalTo xmlns:booksNsCase }
+    xmlns:form "inconsistency" ;
+    xmlns:probe """
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        @prefix xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#> .
+        xmlns:identicalTo a owl:ObjectProperty .
+        xmlns:booksNs xmlns:identicalTo xmlns:booksNsCase .
     """ ;
-    xmlns:expectedAnswer "False: xmlns:booksNs is not identical to xmlns:booksNsCase." .
+    xmlns:expectedAnswer "Inconsistent: xmlns:booksNs is not identical to xmlns:booksNsCase." .
 
 xmlns:relative-is-namespace-name a xmlns:CompetencyQuestion ;
     rdfs:label "Is a relative URI reference a namespace name?"@en ;
@@ -51,26 +55,25 @@ xmlns:relative-is-namespace-name a xmlns:CompetencyQuestion ;
 
 xmlns:empty-string-is-not-namespace-name a xmlns:CompetencyQuestion ;
     rdfs:label "Is the empty string a namespace name?"@en ;
-    xmlns:sparqlQuery """
-        PREFIX xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#>
-        ASK WHERE { xmlns:emptyDefaultValue a xmlns:NamespaceName }
+    xmlns:form "inconsistency" ;
+    xmlns:probe """
+        @prefix xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#> .
+        xmlns:emptyDefaultValue a xmlns:NamespaceName .
     """ ;
-    xmlns:expectedAnswer "False: the empty string is not a namespace name." .
+    xmlns:expectedAnswer "Inconsistent: the empty string is not a namespace name." .
 
 xmlns:absence-is-not-namespace-name a xmlns:CompetencyQuestion ;
     rdfs:label "Is the absence of a namespace a namespace name?"@en ;
-    xmlns:sparqlQuery """
-        PREFIX xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#>
-        ASK WHERE { xmlns:noNamespaceName a xmlns:NamespaceName }
+    xmlns:form "inconsistency" ;
+    xmlns:probe """
+        @prefix xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#> .
+        xmlns:noNamespaceName a xmlns:NamespaceName .
     """ ;
-    xmlns:expectedAnswer "False: xmlns:noNamespaceName is not a namespace name." .
+    xmlns:expectedAnswer "Inconsistent: xmlns:noNamespaceName is not a namespace name." .
 
 xmlns:expanded-name-is-not-element-type a xmlns:CompetencyQuestion ;
     rdfs:label "Is an expanded name an element type?"@en ;
-    xmlns:sparqlQuery """
-        PREFIX xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#>
-        PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
-        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-        ASK WHERE { xmlns:ExpandedName rdfs:subClassOf xml1:ElementType }
-    """ ;
-    xmlns:expectedAnswer "False: an expanded name is not an element type." .
+    xmlns:form "disjoint" ;
+    xmlns:left xmlns:ExpandedName ;
+    xmlns:right xml1:ElementType ;
+    xmlns:expectedAnswer "Disjoint: an expanded name is disjoint with an element type." .

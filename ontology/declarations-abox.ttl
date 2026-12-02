@@ -41,6 +41,6 @@ xmlns:ediDecl a xmlns:PrefixedNamespaceDeclaration ;
     xml1:isAttributeOf xmlns:declEl ;
     rdfs:label "declaration of prefix edi"@en .
 
-xmlns:plainAttr a xml1:Attribute ;
+xmlns:plainAttr a xml1:Attribute , [ owl:complementOf xmlns:NamespaceDeclaration ] ;
     xml1:isAttributeOf xmlns:declEl ;
     rdfs:label "ordinary XML attribute"@en .

@@ -39,3 +39,13 @@ xmlns:Namespaces10ThirdEdition xmlns:cites
     owl:sourceIndividual xmlns:refErrata10 ;
     owl:assertionProperty xmlns:amends ;
     owl:targetIndividual xmlns:Namespaces10ThirdEdition .
+
+# No erratum amends this edition. The property's domain is an erratum, so this closes the question.
+xmlns:Erratum rdfs:subClassOf [
+    a owl:Class ;
+    owl:complementOf [
+        a owl:Restriction ;
+        owl:onProperty xmlns:amends ;
+        owl:hasValue xmlns:Namespaces10ThirdEdition
+    ]
+] .

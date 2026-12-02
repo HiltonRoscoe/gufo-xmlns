@@ -27,11 +27,12 @@ xmlns:expectedAnswer a owl:AnnotationProperty ;
 
 xmlns:orphan-is-not-normative a xmlns:CompetencyQuestion ;
     rdfs:label "Is the orphaned NCNameChar production normative?"@en ;
-    xmlns:sparqlQuery """
-        PREFIX xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#>
-        ASK WHERE { xmlns:GS_NCNameChar a xmlns:NormativeProduction }
+    xmlns:form "inconsistency" ;
+    xmlns:probe """
+        @prefix xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#> .
+        xmlns:GS_NCNameChar a xmlns:NormativeProduction .
     """ ;
-    xmlns:expectedAnswer "False: xmlns:GS_NCNameChar is not a normative production." .
+    xmlns:expectedAnswer "Inconsistent: xmlns:GS_NCNameChar is not a normative production." .
 
 xmlns:ncname-production-is-normative a xmlns:CompetencyQuestion ;
     rdfs:label "Is the NCName production normative?"@en ;
@@ -43,16 +44,24 @@ xmlns:ncname-production-is-normative a xmlns:CompetencyQuestion ;
 
 xmlns:historical-errata-are-not-amendments a xmlns:CompetencyQuestion ;
     rdfs:label "Does the first-edition errata list amend this edition?"@en ;
-    xmlns:sparqlQuery """
-        PREFIX xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#>
-        ASK WHERE { xmlns:refErrata10 xmlns:amends xmlns:Namespaces10ThirdEdition }
+    xmlns:form "inconsistency" ;
+    xmlns:probe """
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        @prefix xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#> .
+        xmlns:amends a owl:ObjectProperty .
+        xmlns:refErrata10 xmlns:amends xmlns:Namespaces10ThirdEdition .
     """ ;
-    xmlns:expectedAnswer "False: xmlns:refErrata10 does not amend this edition." .
+    xmlns:expectedAnswer "Inconsistent: xmlns:refErrata10 does not amend this edition." .
 
 xmlns:errata-amend-nothing a xmlns:CompetencyQuestion ;
     rdfs:label "Does any erratum amend this edition?"@en ;
-    xmlns:sparqlQuery """
-        PREFIX xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#>
-        ASK WHERE { ?erratum xmlns:amends xmlns:Namespaces10ThirdEdition }
+    xmlns:form "inconsistency" ;
+    xmlns:probe """
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        @prefix xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#> .
+        xmlns:amends a owl:ObjectProperty .
+        xmlns:Erratum a owl:Class .
+        xmlns:probeErratum a xmlns:Erratum ;
+            xmlns:amends xmlns:Namespaces10ThirdEdition .
     """ ;
-    xmlns:expectedAnswer "False: nothing amends this edition." .
+    xmlns:expectedAnswer "Inconsistent: nothing amends this edition." .
