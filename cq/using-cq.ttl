@@ -46,9 +46,7 @@ xmlns:start-tag-production-narrows a xmlns:CompetencyQuestion ;
 
 xmlns:ordinary-attribute-not-declaration a xmlns:CompetencyQuestion ;
     rdfs:label "Is an ordinary attribute a namespace declaration?"@en ;
-    xmlns:sparqlQuery """
-        PREFIX xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#>
-        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-        ASK WHERE { xmlns:OrdinaryAttribute rdfs:subClassOf xmlns:NamespaceDeclaration }
-    """ ;
-    xmlns:expectedAnswer "False: an ordinary attribute is not a namespace declaration." .
+    xmlns:form "disjoint" ;
+    xmlns:left xmlns:OrdinaryAttribute ;
+    xmlns:right xmlns:NamespaceDeclaration ;
+    xmlns:expectedAnswer "Disjoint: an ordinary attribute is disjoint with a namespace declaration." .

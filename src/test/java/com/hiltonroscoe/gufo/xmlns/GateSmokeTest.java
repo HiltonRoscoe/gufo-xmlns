@@ -31,18 +31,14 @@ class GateSmokeTest {
                         PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
                         ASK WHERE { xml1:Document rdfs:subClassOf gufo:FunctionalComplex }
                         """, 1),
-                new CqSpec("smoke-not-subclass-of-document", """
-                        PREFIX xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#>
-                        PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
-                        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-                        ASK WHERE { xmlns:SmokeMarker rdfs:subClassOf xml1:Document }
-                        """, 0),
-                new CqSpec("document-not-subclass-of-smoke", """
-                        PREFIX xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#>
-                        PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
-                        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-                        ASK WHERE { xml1:Document rdfs:subClassOf xmlns:SmokeMarker }
-                        """, 0),
+                CqSpec.disjoint(
+                        "smoke-not-subclass-of-document",
+                        "https://hiltonroscoe.com/ns/gufo/xmlns#SmokeMarker",
+                        "https://hiltonroscoe.com/ns/gufo/xml#Document"),
+                CqSpec.disjoint(
+                        "document-not-subclass-of-smoke",
+                        "https://hiltonroscoe.com/ns/gufo/xml#Document",
+                        "https://hiltonroscoe.com/ns/gufo/xmlns#SmokeMarker"),
                 new CqSpec("one-xmlns-kind", """
                         PREFIX gufo: <http://purl.org/nemo/gufo#>
                         SELECT ?c WHERE {

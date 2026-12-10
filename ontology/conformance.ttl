@@ -74,6 +74,9 @@ xmlns:NameBasedAttributeKind a owl:Class , gufo:AbstractIndividualType ;
     skos:definition "The declared attribute kinds whose values are Name tokens and therefore contain no colon in a namespace-valid document. NMTOKEN and enumeration are not in this set."@en ;
     cov:clauseNumber "7" .
 
+xml1:kindNMTOKEN a [ owl:complementOf xmlns:NameBasedAttributeKind ] .
+xml1:kindENUMERATION a [ owl:complementOf xmlns:NameBasedAttributeKind ] .
+
 xmlns:NamespaceWellFormednessViolation a owl:Class , gufo:SituationType ;
     rdfs:subClassOf gufo:Situation ;
     owl:disjointWith xml1:FatalError ;
@@ -122,6 +125,11 @@ xmlns:refRfc2141 a xmlns:NormativeReference ;
     rdfs:label "RFC 2141"@en ;
     skos:definition "The URN syntax cited among the normative references. A URN is one form a namespace name may take."@en ;
     cov:clauseNumber "A" .
+
+xmlns:processorThatSkipsUriCheck a xmlns:NamespaceAwareProcessor ,
+        [ owl:complementOf xmlns:UriSyntaxCheckingProcessor ] ;
+    rdfs:label "processor that does not check URI syntax"@en ;
+    skos:definition "A namespace-aware processor that does not check namespace names against URI syntax. The check is permitted and not required."@en .
 
 xmlns:refRfc3629 a xmlns:NormativeReference ;
     rdfs:label "RFC 3629"@en ;

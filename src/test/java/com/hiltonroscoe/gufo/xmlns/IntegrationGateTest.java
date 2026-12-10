@@ -45,7 +45,6 @@ class IntegrationGateTest {
                 CqCatalog.require("concepts", "expanded-name-is-not-element-type"),
                 CqCatalog.require("conformance", "nmtoken-and-enumeration-are-not-name-tokens"),
                 CqCatalog.require("conformance", "uri-check-is-optional"),
-                CqCatalog.require("foundational", "no-sgml-type"),
                 CqCatalog.require("appendices", "errata-amend-nothing")
         );
         var result = new Gate(

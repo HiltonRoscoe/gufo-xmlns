@@ -96,6 +96,9 @@ xmlns:SpecificationDocument a owl:Class , gufo:SubKind ;
     cov:clauseNumber "1.0" ;
     rdfs:comment "Not its own Kind, and not a subclass of xml1:SpecificationDocument. That class is the XML recommendation and its own errata."@en .
 
+# Local, so a probe can see it without the gUFO import. SubKind is already disjoint with Kind there.
+xmlns:SpecificationDocument a [ owl:complementOf gufo:Kind ] .
+
 xmlns:Recommendation a owl:Class , gufo:SubKind ;
     rdfs:subClassOf xmlns:SpecificationDocument , markup:Recommendation ;
     rdfs:label "Recommendation"@en ;

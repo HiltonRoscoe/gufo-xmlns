@@ -33,6 +33,7 @@ xmlns:QName a owl:Class , gufo:AbstractIndividualType ;
 
 xmlns:MultipleColonName a owl:Class , gufo:AbstractIndividualType ;
     rdfs:subClassOf xmlns:ColonContainingName ;
+    owl:disjointWith xmlns:NCName ;
     rdfs:label "Multiple-colon name"@en ;
     skos:definition "An XML name with two or more colons. A qualified name has at most one."@en ;
     cov:clauseNumber "7" .

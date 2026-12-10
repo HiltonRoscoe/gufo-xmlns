@@ -44,30 +44,36 @@ xmlns:id-is-name-based a xmlns:CompetencyQuestion ;
 
 xmlns:nmtoken-is-not-name-based a xmlns:CompetencyQuestion ;
     rdfs:label "Is NMTOKEN a name-based attribute kind?"@en ;
-    xmlns:sparqlQuery """
-        PREFIX xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#>
-        PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
-        ASK WHERE { xml1:kindNMTOKEN a xmlns:NameBasedAttributeKind }
+    xmlns:form "inconsistency" ;
+    xmlns:probe """
+        @prefix xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#> .
+        @prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+        xml1:kindNMTOKEN a xmlns:NameBasedAttributeKind .
     """ ;
-    xmlns:expectedAnswer "False: xml1:kindNMTOKEN is not a name-based attribute kind." .
+    xmlns:expectedAnswer "Inconsistent: xml1:kindNMTOKEN is not a name-based attribute kind." .
 
 xmlns:enumeration-is-not-name-based a xmlns:CompetencyQuestion ;
     rdfs:label "Is enumeration a name-based attribute kind?"@en ;
-    xmlns:sparqlQuery """
-        PREFIX xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#>
-        PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
-        ASK WHERE { xml1:kindENUMERATION a xmlns:NameBasedAttributeKind }
+    xmlns:form "inconsistency" ;
+    xmlns:probe """
+        @prefix xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#> .
+        @prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+        xml1:kindENUMERATION a xmlns:NameBasedAttributeKind .
     """ ;
-    xmlns:expectedAnswer "False: xml1:kindENUMERATION is not a name-based attribute kind." .
+    xmlns:expectedAnswer "Inconsistent: xml1:kindENUMERATION is not a name-based attribute kind." .
 
 xmlns:processor-need-not-check-uris a xmlns:CompetencyQuestion ;
     rdfs:label "Must a namespace-aware processor check URI syntax?"@en ;
-    xmlns:sparqlQuery """
-        PREFIX xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#>
-        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-        ASK WHERE { xmlns:NamespaceAwareProcessor rdfs:subClassOf xmlns:UriSyntaxCheckingProcessor }
+    xmlns:form "inconsistency" ;
+    xmlns:probe """
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+        @prefix xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#> .
+        xmlns:NamespaceAwareProcessor a owl:Class ;
+            rdfs:subClassOf xmlns:UriSyntaxCheckingProcessor .
+        xmlns:UriSyntaxCheckingProcessor a owl:Class .
     """ ;
-    xmlns:expectedAnswer "False: a namespace-aware processor is not a URI-syntax-checking processor." .
+    xmlns:expectedAnswer "Inconsistent: a namespace-aware processor is not a URI-syntax-checking processor." .
 
 xmlns:uri-checker-is-a-processor a xmlns:CompetencyQuestion ;
     rdfs:label "Is a URI-syntax-checking processor a namespace-aware processor?"@en ;

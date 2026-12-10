@@ -36,19 +36,21 @@ xmlns:prefixed-name-is-xml-name a xmlns:CompetencyQuestion ;
 
 xmlns:two-colons-are-not-qname a xmlns:CompetencyQuestion ;
     rdfs:label "Is a name with two colons a qualified name?"@en ;
-    xmlns:sparqlQuery """
-        PREFIX xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#>
-        ASK WHERE { xmlns:twoColon a xmlns:QName }
+    xmlns:form "inconsistency" ;
+    xmlns:probe """
+        @prefix xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#> .
+        xmlns:twoColon a xmlns:QName .
     """ ;
-    xmlns:expectedAnswer "False: xmlns:twoColon is not a qualified name." .
+    xmlns:expectedAnswer "Inconsistent: xmlns:twoColon is not a qualified name." .
 
 xmlns:two-colons-are-not-ncname a xmlns:CompetencyQuestion ;
     rdfs:label "Is a name with two colons an NCName?"@en ;
-    xmlns:sparqlQuery """
-        PREFIX xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#>
-        ASK WHERE { xmlns:twoColon a xmlns:NCName }
+    xmlns:form "inconsistency" ;
+    xmlns:probe """
+        @prefix xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#> .
+        xmlns:twoColon a xmlns:NCName .
     """ ;
-    xmlns:expectedAnswer "False: xmlns:twoColon is not an NCName." .
+    xmlns:expectedAnswer "Inconsistent: xmlns:twoColon is not an NCName." .
 
 xmlns:two-colons-remain-xml-name a xmlns:CompetencyQuestion ;
     rdfs:label "Does a name with two colons remain an XML name?"@en ;
